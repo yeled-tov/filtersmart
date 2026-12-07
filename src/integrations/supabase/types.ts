@@ -165,6 +165,40 @@ export type Database = {
         }
         Relationships: []
       }
+      site_reviews: {
+        Row: {
+          city: string | null
+          created_at: string
+          id: string
+          is_approved: boolean
+          name: string
+          rating: number
+          service: string | null
+          text: string
+        }
+        ComputedFields: never
+        Insert: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          is_approved?: boolean
+          name: string
+          rating: number
+          service?: string | null
+          text: string
+        }
+        Update: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          is_approved?: boolean
+          name?: string
+          rating?: number
+          service?: string | null
+          text?: string
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           id: string

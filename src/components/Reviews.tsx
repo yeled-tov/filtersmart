@@ -1,4 +1,9 @@
 import { Star } from "lucide-react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 import AnimatedSection from "./AnimatedSection";
 import SectionHeading from "./SectionHeading";
 
@@ -31,22 +36,95 @@ const reviews = [
   },
 ];
 
-const Reviews = () => (
+const reviewSchema = z.object({
+  name: z.string().trim().min(2, "שם קצר מדי").max(60),
+  city: z.string().trim().max(40).optional(),
+  service: z.string().trim().max(60).optional(),
+  rating: z.number().int().min(1).max(5),
+  text: z.string().trim().min(10, "כתבו לפחות 10 תווים").max(1000),
+});
+
+const ReviewForm = () => {
+  const [rating, setRating] = useState(5);
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const parsed = reviewSchema.safeParse({
+      name: String(f.get("name") || ""),
+      city: String(f.get("city") || "") || undefined,
+      service: String(f.get("service") || "") || undefined,
+      rating,
+      text: String(f.get("text") || ""),
+    });
+    if (!parsed.success) { toast.error(parsed.error.issues[0].message); return; }
+    setSending(true);
+    const { error } = await supabase.from("site_reviews").insert({
+      name: parsed.data.name, city: parsed.data.city ?? null, service: parsed.data.service ?? null,
+      rating: parsed.data.rating, text: parsed.data.text,
+    });
+    setSending(false);
+    if (error) { console.error("review submit failed", error); toast.error("השליחה נכשלה, נסו שוב"); return; }
+    setDone(true);
+  };
+
+  if (done) return <p className="panel p-6 text-center text-ink">תודה! הביקורת התקבלה ותופיע באתר אחרי אישור.</p>;
+
+  const field = "w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm text-ink";
+  return (
+    <form onSubmit={submit} className="panel space-y-3 p-6" aria-label="כתיבת ביקורת">
+      <h3 className="text-lg font-bold text-ink">כתבו ביקורת</h3>
+      <div className="flex gap-1" role="radiogroup" aria-label="דירוג">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button type="button" key={n} onClick={() => setRating(n)} aria-label={`${n} כוכבים`} aria-checked={rating === n} role="radio">
+            <Star className={`h-7 w-7 ${n <= rating ? "fill-gold text-gold" : "text-muted-foreground"}`} />
+          </button>
+        ))}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <input name="name" required maxLength={60} placeholder="שם" className={field} />
+        <input name="city" maxLength={40} placeholder="עיר (לא חובה)" className={field} />
+        <input name="service" maxLength={60} placeholder="איזה שירות? (לא חובה)" className={field} />
+      </div>
+      <textarea name="text" required maxLength={1000} rows={4} placeholder="איך היה השירות?" className={field} />
+      <button type="submit" disabled={sending} className="rounded-md bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground disabled:opacity-60">
+        {sending ? "שולח..." : "שליחת ביקורת"}
+      </button>
+    </form>
+  );
+};
+
+const Reviews = () => {
+  const { data: approved = [] } = useQuery({
+    queryKey: ["site-reviews"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("site_reviews").select("id,name,city,service,rating,text").eq("is_approved", true).order("created_at", { ascending: false }).limit(20);
+      if (error) { console.error("reviews load failed", error); return []; }
+      return data;
+    },
+  });
+  const all = [
+    ...approved.map((r) => ({ key: r.id, name: r.city ? `${r.name}, ${r.city}` : r.name, service: r.service || "לקוח", text: r.text, rating: r.rating })),
+    ...reviews.map((r) => ({ key: r.name, ...r, rating: 5 })),
+  ];
+  return (
   <section className="section-padding" aria-label="חוות דעת לקוחות">
     <div className="container-custom">
       <SectionHeading
         eyebrow="לקוחות מספרים"
         title="מה אומרים אנשים שכבר סיננו אצלנו"
-        lead="ארבע פניות אמיתיות מהחודשים האחרונים, על ארבעה שירותים שונים."
+        lead="חוות דעת של לקוחות. קיבלתם שירות? נשמח שתכתבו גם אתם."
       />
 
       <div className="mt-12 grid gap-4 sm:grid-cols-2">
-        {reviews.map((r, i) => (
-          <AnimatedSection key={r.name} delay={i * 0.06}>
+        {all.map((r, i) => (
+          <AnimatedSection key={r.key} delay={i * 0.06}>
             <figure className="flex h-full flex-col panel p-6">
-              <div className="flex items-center gap-0.5" aria-label="דירוג 5 מתוך 5">
+              <div className="flex items-center gap-0.5" aria-label={`דירוג ${r.rating} מתוך 5`}>
                 {[0, 1, 2, 3, 4].map((n) => (
-                  <Star key={n} className="h-4 w-4 fill-gold text-gold" aria-hidden="true" />
+                  <Star key={n} className={`h-4 w-4 ${n < r.rating ? "fill-gold text-gold" : "text-muted-foreground"}`} aria-hidden="true" />
                 ))}
               </div>
               <blockquote className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-ink-soft">
@@ -67,8 +145,10 @@ const Reviews = () => (
           </AnimatedSection>
         ))}
       </div>
+      <div className="mt-8"><ReviewForm /></div>
     </div>
   </section>
-);
+  );
+};
 
 export default Reviews;

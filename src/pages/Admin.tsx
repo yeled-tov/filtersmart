@@ -12,14 +12,16 @@ import AdminSubmissions from "@/components/admin/AdminSubmissions";
 import AdminSettings from "@/components/admin/AdminSettings";
 import AdminDashboard from "@/components/admin/AdminDashboard";
 import AdminDesign from "@/components/admin/AdminDesign";
+import AdminReviews from "@/components/admin/AdminReviews";
 
-type Tab = "dashboard" | "services" | "blog" | "submissions" | "design" | "settings";
+type Tab = "dashboard" | "services" | "blog" | "submissions" | "reviews" | "design" | "settings";
 
 const navItems: { id: Tab; label: string; emoji: string; hasBadge?: boolean }[] = [
   { id: "dashboard", label: "דשבורד", emoji: "🏠" },
   { id: "services", label: "שירותים", emoji: "🛡️" },
   { id: "blog", label: "בלוג", emoji: "📝" },
   { id: "submissions", label: "הודעות", emoji: "✉️", hasBadge: true },
+  { id: "reviews", label: "ביקורות", emoji: "⭐" },
   { id: "design", label: "עיצוב האתר", emoji: "🎨" },
   { id: "settings", label: "הגדרות כלליות", emoji: "⚙️" },
 ];
@@ -139,6 +141,7 @@ const Admin = () => {
           {activeTab === "services" && <AdminServices />}
           {activeTab === "blog" && <AdminBlog />}
           {activeTab === "submissions" && <AdminSubmissions />}
+          {activeTab === "reviews" && <AdminReviews />}
           {activeTab === "design" && <AdminDesign />}
           {activeTab === "settings" && <AdminSettings />}
         </main>
