@@ -20,6 +20,7 @@ export type Database = {
           downloads: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           app_slug: string
           downloads?: number
@@ -47,6 +48,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content: string
@@ -87,6 +89,7 @@ export type Database = {
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -125,6 +128,7 @@ export type Database = {
           updated_at: string
           visible: boolean
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -168,6 +172,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
@@ -188,6 +193,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -213,7 +219,7 @@ export type Database = {
         Returns: boolean
       }
       increment_app_download: { Args: { _app_slug: string }; Returns: number }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user"
