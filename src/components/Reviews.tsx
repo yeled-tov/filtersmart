@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import AnimatedSection from "./AnimatedSection";
 import SectionHeading from "./SectionHeading";
+import { Button } from "@/components/ui/button";
 
 /**
  * Customer quotes. These are presented as plain testimonials and deliberately
@@ -75,7 +76,7 @@ const ReviewForm = () => {
   const field = "w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm text-ink";
   return (
     <form onSubmit={submit} className="panel space-y-3 p-6" aria-label="כתיבת ביקורת">
-      <h3 className="text-lg font-bold text-ink">כתבו ביקורת</h3>
+      <h3 className="text-lg font-bold text-ink">כתבו ביקורת באתר</h3>
       <div className="flex gap-1" role="radiogroup" aria-label="דירוג">
         {[1, 2, 3, 4, 5].map((n) => (
           <button type="button" key={n} onClick={() => setRating(n)} aria-label={`${n} כוכבים`} aria-checked={rating === n} role="radio">
@@ -117,6 +118,18 @@ const Reviews = () => {
         title="מה אומרים אנשים שכבר סיננו אצלנו"
         lead="חוות דעת של לקוחות. קיבלתם שירות? נשמח שתכתבו גם אתם."
       />
+      <div className="mt-6 flex flex-col items-start gap-3">
+        <Button asChild className="h-auto min-h-11 whitespace-normal py-3">
+          <a href="https://g.page/r/Cc069nnaogpIEBI/review" target="_blank" rel="noopener noreferrer">
+            <Star aria-hidden="true" />
+            כתבו ביקורת על פילטר פון בגוגל
+            <ExternalLink aria-hidden="true" />
+          </a>
+        </Button>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          ביקורות בגוגל מתפרסמות בפרופיל העסק בגוגל ובמפות. הביקורות שלהלן נכתבו באתר.
+        </p>
+      </div>
 
       <div className="mt-12 grid gap-4 sm:grid-cols-2">
         {all.map((r, i) => (
