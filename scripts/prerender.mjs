@@ -8,6 +8,7 @@ import { readFile, writeFile, mkdir, readdir, stat } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { landingSchema } from "../src/lib/landingSchema.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, "..", "dist");
@@ -164,6 +165,7 @@ function buildLandingRoutes() {
       lead: page.lead,
       sections,
       jsonLd: [
+        landingSchema(page, SITE_URL),
         {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -172,7 +174,7 @@ function buildLandingRoutes() {
             { "@type": "ListItem", position: 2, name: page.crumb, item: `${SITE_URL}/${page.slug}` },
           ],
         },
-        {
+        ...(page.slug === "phone-filtering" ? [] : [{
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: page.faqs.map((f) => ({
@@ -180,7 +182,7 @@ function buildLandingRoutes() {
             name: f.q,
             acceptedAnswer: { "@type": "Answer", text: f.a },
           })),
-        },
+        }]),
       ],
       links: [
         ...page.related,
@@ -973,6 +975,7 @@ function buildFallback(route) {
         <li><a href="/">דף הבית</a></li>
         <li><a href="/install">מדריך התקנה ל-FilterPhone</a></li>
         <li><a href="/filterphone">סינון תמונות</a></li>
+        <li><a href="/phone-filtering">איך בוחרים סינון לטלפון</a></li>
         <li><a href="/internet-filtering">סינון אינטרנט</a></li>
         <li><a href="/samsung-filtering">סינון לסמסונג גלקסי</a></li>
         <li><a href="/xiaomi-filtering">סינון לשיאומי</a></li>
@@ -1282,6 +1285,7 @@ const SITEMAP_PRIORITY = {
   "/filtertube": "0.9",
   "/filterphone": "0.9",
   "/install": "0.9",
+  "/phone-filtering": "0.9",
   "/internet-filtering": "0.9",
   "/samsung-filtering": "0.9",
   "/xiaomi-filtering": "0.9",

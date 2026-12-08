@@ -773,6 +773,11 @@ const Index = () => {
             </p>
           </div>
 
+          <Link to="/phone-filtering" className="mt-5 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-primary link-underline">
+            איך בוחרים סינון לטלפון? גלקסי, שיאומי ואייפון
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+
           <details className="group mt-6">
             <summary className="inline-flex cursor-pointer list-none items-center gap-2 text-[0.9375rem] font-bold text-primary [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">להמשיך לקרוא על סינון לטלפון</span>

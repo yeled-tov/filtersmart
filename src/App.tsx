@@ -65,6 +65,7 @@ const App = () => (
                 <Route path="/filtertube" element={<FilterTube />} />
                 <Route path="/filterphone" element={<FilterPhoneApp />} />
                 <Route path="/install" element={<Install />} />
+                <Route path="/phone-filtering" element={<Landing slug="phone-filtering" />} />
                 <Route path="/internet-filtering" element={<Landing slug="internet-filtering" />} />
                 <Route path="/samsung-filtering" element={<Landing slug="samsung-filtering" />} />
                 <Route path="/xiaomi-filtering" element={<Landing slug="xiaomi-filtering" />} />

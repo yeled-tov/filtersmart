@@ -2,3 +2,8 @@
 - [x] Connect portrait installation videos to phone views; retain landscape on desktop.
 - [x] Verify playback for general, Samsung, and Xiaomi guides on both screen sizes (using hosted CDN responses in the local browser).
 - [x] Review promotional video frames and audio presence; deliver the finished file with a note that full narration listening is unverified.
+
+# Broad filtering search visibility
+- [ ] Check search demand and the live site’s crawlable filtering pages.
+- [ ] Strengthen useful phone-filtering guidance, topic links and matching static metadata without changing working flows.
+- [ ] Verify mobile/desktop navigation, existing filtering pages and crawler output; run focused tests.

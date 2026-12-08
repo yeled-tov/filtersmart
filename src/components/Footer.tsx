@@ -23,6 +23,7 @@ const navColumns = [
       { href: "/compare", label: "השוואת מערכות סינון" },
       { href: "/install", label: "מדריך התקנה" },
       { href: "/filterphone", label: "סינון תמונות – איך זה עובד" },
+      { href: "/phone-filtering", label: "איך בוחרים סינון לטלפון?" },
       { href: "/internet-filtering", label: "סינון אינטרנט" },
       { href: "/samsung-filtering", label: "סינון לסמסונג גלקסי" },
       { href: "/xiaomi-filtering", label: "סינון לשיאומי" },

@@ -12,6 +12,8 @@ import { faqJsonLd, type FaqItem } from "@/lib/faq";
 import { FILTERPHONE, WEB_EXTRAS, WEB_LEVELS } from "@/lib/filterphoneApp";
 import landings from "@/data/landings.json";
 import guide from "@/data/installGuide.json";
+import { landingSchema } from "@/lib/landingSchema.js";
+import NotFound from "@/pages/NotFound";
 
 /**
  * One page per thing people search for: internet filtering, filtering a
@@ -135,7 +137,8 @@ const InstallStepsBlock = ({ maker }: { maker: Maker }) => {
 };
 
 const Landing = ({ slug }: { slug: string }) => {
-  const page = PAGES.find((p) => p.slug === slug)!;
+  const page = PAGES.find((p) => p.slug === slug);
+  if (!page) return <NotFound />;
   const path = `/${page.slug}`;
   const installHref = page.maker ? `/install#${page.maker}` : "/install";
 
@@ -150,7 +153,8 @@ const Landing = ({ slug }: { slug: string }) => {
         imageAlt={page.h1}
       />
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd(page.faqs))}</script>
+        <script type="application/ld+json">{JSON.stringify(landingSchema(page, SITE.url))}</script>
+        {page.slug !== "phone-filtering" && <script type="application/ld+json">{JSON.stringify(faqJsonLd(page.faqs))}</script>}
       </Helmet>
 
       <Breadcrumbs items={[{ label: page.crumb }]} />
@@ -163,7 +167,7 @@ const Landing = ({ slug }: { slug: string }) => {
             <h1 className="mt-4 text-display-lg text-ink">{page.h1}</h1>
             <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft">{page.lead}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={FILTERPHONE.apk} rel="noopener">
+              <a href={FILTERPHONE.apk} target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="w-full gap-2 sm:w-auto">
                   <Download className="h-4 w-4" />
                   הורדת FilterPhone
