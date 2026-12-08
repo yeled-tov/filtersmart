@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useSkipEntrance } from "@/lib/firstPage";
 
 interface Props {
   children: React.ReactNode;
@@ -13,19 +14,22 @@ interface Props {
  *
  * Content must never depend on the animation to become visible. If the browser
  * has no IntersectionObserver, or the visitor prefers reduced motion, the
- * children render immediately at full opacity.
+ * children render immediately at full opacity. On the first page of a visit the
+ * content arrives as prerendered HTML and is already showing, so it is not
+ * hidden again to be revealed (see src/lib/firstPage.ts).
  */
 const AnimatedSection = ({ children, className = "", delay = 0 }: Props) => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const reduceMotion = useReducedMotion();
+  const skipEntrance = useSkipEntrance();
   const [canObserve, setCanObserve] = useState(true);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") setCanObserve(false);
   }, []);
 
-  const animate = !reduceMotion && canObserve;
+  const animate = !skipEntrance && !reduceMotion && canObserve;
   const visible = !animate || inView;
 
   return (

@@ -7,6 +7,10 @@ import SectionHeading from "@/components/SectionHeading";
 import AnimatedSection from "@/components/AnimatedSection";
 import { SOLUTIONS, solutionHref } from "@/lib/advisor";
 import { waLink } from "@/lib/site";
+import pageMeta from "@/data/pageMeta.json";
+
+/** Search title and description, shared with scripts/prerender.mjs. */
+const META = pageMeta["/compare"];
 
 const COMPARED = ["basic-filtering", "filterphone", "kosher-play", "askan", "hadran"];
 
@@ -76,10 +80,10 @@ const Compare = () => {
   return (
     <>
       <SEOHead
-        title="הדרן או עסקן או כושר פליי? השוואת מערכות סינון | FilterPhone"
-        description="השוואה מלאה בין מערכות הסינון בישראל: הדרן, עסקן, כושר פליי וסינון בסיסי. רמת סינון, עמידות לאיפוס, מה קורה לנתונים, מחיר ולמי כל מערכת מתאימה."
+        title={META.title}
+        description={META.description}
         path="/compare"
-        keywords="הדרן או עסקן, השוואת מערכות סינון, מה ההבדל בין הדרן לעסקן, כושר פליי מול הדרן, איזה סינון הכי טוב"
+        keywords={META.keywords}
       />
       <Breadcrumbs items={[{ label: "השוואת מערכות סינון" }]} />
 
@@ -88,7 +92,7 @@ const Compare = () => {
           <SectionHeading
             as="h1"
             eyebrow="השוואה"
-            title="הדרן, עסקן או כושר פליי – מה ההבדל באמת"
+            title="הדרן או עסקן, או כושר פליי? מה ההבדל באמת"
             lead="אנחנו עובדים מול כל החברות, ולכן אין לנו אינטרס לדחוף מערכת אחת. הטבלה הזו אומרת את זה כמו שזה."
           />
 

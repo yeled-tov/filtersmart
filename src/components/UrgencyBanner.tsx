@@ -3,14 +3,19 @@ import { X, Zap } from "lucide-react";
 
 const DISMISS_KEY = "fp_notice_dismissed";
 
+/**
+ * Shown by default, so it is part of the prerendered page; only a visitor who
+ * closed it before has it removed after load. The other way round — hidden, then
+ * shown once the page had loaded — pushed the whole page down for everyone.
+ */
 const UrgencyBanner = () => {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     try {
-      if (!localStorage.getItem(DISMISS_KEY)) setVisible(true);
+      if (localStorage.getItem(DISMISS_KEY)) setVisible(false);
     } catch {
-      setVisible(true);
+      /* storage blocked: keep showing it */
     }
   }, []);
 

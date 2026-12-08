@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import AnimatedSection from "./AnimatedSection";
 import SectionHeading from "./SectionHeading";
 import { Button } from "@/components/ui/button";
@@ -62,6 +62,7 @@ const ReviewForm = () => {
     });
     if (!parsed.success) { toast.error(parsed.error.issues[0].message); return; }
     setSending(true);
+    const supabase = await getSupabase();
     const { error } = await supabase.from("site_reviews").insert({
       name: parsed.data.name, city: parsed.data.city ?? null, service: parsed.data.service ?? null,
       rating: parsed.data.rating, text: parsed.data.text,
@@ -101,6 +102,7 @@ const Reviews = () => {
   const { data: approved = [] } = useQuery({
     queryKey: ["site-reviews"],
     queryFn: async () => {
+      const supabase = await getSupabase();
       const { data, error } = await supabase.from("site_reviews").select("id,name,city,service,rating,text").eq("is_approved", true).order("created_at", { ascending: false }).limit(20);
       if (error) { console.error("reviews load failed", error); return []; }
       return data;

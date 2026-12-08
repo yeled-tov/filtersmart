@@ -14,6 +14,10 @@ import TrustStrip from "@/components/TrustStrip";
 import FAQ from "@/components/FAQ";
 import { LabIntro, Process, WhyUs } from "@/components/LabSections";
 import { processSteps } from "@/lib/lab";
+import pageMeta from "@/data/pageMeta.json";
+
+/** Search title and description, shared with scripts/prerender.mjs. */
+const META = pageMeta["/services"];
 
 const ServiceCard = ({
   slug, name, price, desc, logo, popular,
@@ -87,10 +91,10 @@ const Services = () => {
   return (
     <>
       <SEOHead
-        title="שירותי סינון טלפון באשדוד | אייפון, גלקסי, אנדרואיד – FilterPhone"
-        description="כל שירותי הסינון של FilterPhone במקום אחד: הסינון שלנו FilterPhone (150₪ לשנה), סינון בסיסי 100₪, כושר פליי 70₪, הדרן 300₪, עסקן 300₪ וצריבת גרסה למכשירי Qin 70₪."
+        title={META.title}
+        description={META.description}
         path="/services"
-        keywords="סינון טלפון אשדוד, סינון אייפון, סינון גלקסי, התקנת הדרן, כושר פליי התקנה, עסקן התקנה, צריבת גרסה שיאומי"
+        keywords={META.keywords}
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(howToJsonLd)}</script>

@@ -8,6 +8,10 @@ import SectionHeading from "@/components/SectionHeading";
 import AnimatedSection from "@/components/AnimatedSection";
 import { SOLUTIONS, solutionHref } from "@/lib/advisor";
 import { SITE, waLink } from "@/lib/site";
+import pageMeta from "@/data/pageMeta.json";
+
+/** Search title and description, shared with scripts/prerender.mjs. */
+const META = pageMeta["/pricing"];
 
 const ORDER = ["kosher-play", "basic-filtering", "filterphone", "hadran", "askan", "qin-f21-pro", "qin-f25"];
 
@@ -80,10 +84,10 @@ const Pricing = () => {
   return (
     <>
       <SEOHead
-        title="מחירון סינון טלפון 2026 – כמה עולה סינון באשדוד | FilterPhone"
-        description="מחירון מלא ושקוף: סינון בסיסי 100₪, כושר פליי 70₪, הדרן 300₪, עסקן 300₪, צריבת גרסה Qin 70₪. מה כלול בכל פתרון, כמה זמן ההתקנה לוקחת ומה קורה לנתונים שבמכשיר."
+        title={META.title}
+        description={META.description}
         path="/pricing"
-        keywords="מחיר סינון טלפון, כמה עולה סינון טלפון, מחירון סינון, מחיר הדרן, מחיר עסקן, מחיר כושר פליי, סינון טלפון זול"
+        keywords={META.keywords}
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(offersJsonLd)}</script>
@@ -95,7 +99,7 @@ const Pricing = () => {
           <SectionHeading
             as="h1"
             eyebrow="מחירון"
-            title="כמה עולה סינון טלפון אצלנו"
+            title="כמה עולה סינון לטלפון? המחירון המלא"
             lead="כל המחירים כוללים את ההתקנה, ואין עלויות נסתרות. אם פתרון זול יותר עושה את העבודה עבורכם – זה מה שנמליץ."
           />
 

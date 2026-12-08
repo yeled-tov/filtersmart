@@ -159,7 +159,7 @@ const Contact = () => {
 
             <AnimatedSection delay={0.1} className="lg:col-span-7">
               <div className="relative h-full rounded-xl border border-border bg-surface p-6 shadow-card md:p-8">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   {submitted ? (
                     <motion.div
                       key="success"

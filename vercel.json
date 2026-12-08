@@ -16,15 +16,15 @@
     },
     {
       "source": "/admin",
-      "destination": "/"
+      "destination": "/my-account"
     },
     {
       "source": "/admin/login",
-      "destination": "/"
+      "destination": "/my-account"
     },
     {
       "source": "/reset-password",
-      "destination": "/"
+      "destination": "/my-account"
     },
     {
       "source": "/my-account",
@@ -32,7 +32,7 @@
     },
     {
       "source": "/.lovable/oauth/consent",
-      "destination": "/"
+      "destination": "/my-account"
     }
   ],
   "headers": [

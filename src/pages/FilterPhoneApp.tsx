@@ -14,6 +14,7 @@ import PhoneFrame from "@/components/PhoneFrame";
 import { SITE, waLink } from "@/lib/site";
 import { faqJsonLd, type FaqItem } from "@/lib/faq";
 import { BLOCK_CATEGORIES, FILTERPHONE, FILTER_LEVELS, IMAGE_EXTRAS } from "@/lib/filterphoneApp";
+import { useSkipEntrance } from "@/lib/firstPage";
 
 /**
  * The image-filtering deep-dive. The homepage sells FilterPhone as a whole; this
@@ -84,6 +85,7 @@ const FAQS: FaqItem[] = [
 const Eyebrow = ({ children }: { children: React.ReactNode }) => <span className="eyebrow">{children}</span>;
 
 const FilterPhoneApp = () => {
+  const skipEntrance = useSkipEntrance();
   const softwareLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -131,7 +133,7 @@ const FilterPhoneApp = () => {
         <div className="pointer-events-none absolute inset-0 texture-traces opacity-40" aria-hidden="true" />
         <div className="container-custom relative grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={skipEntrance ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
@@ -173,7 +175,7 @@ const FilterPhoneApp = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={skipEntrance ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="flex justify-center lg:col-span-5"
