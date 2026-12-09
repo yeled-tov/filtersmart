@@ -12,11 +12,15 @@ import { useServices, fallbackServices } from "@/hooks/useServices";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { SOLUTIONS } from "@/lib/advisor";
 import { SITE, waLink } from "@/lib/site";
+import pageMeta from "@/data/pageMeta.json";
+
+/** Search titles for the services people search for by name, shared with scripts/prerender.mjs. */
+const META = pageMeta as Record<string, { title: string; description: string; keywords?: string } | undefined>;
 
 const seoH1Map: Record<string, string> = {
-  hadran: "התקנת הדרן באשדוד",
-  askan: "התקנת עסקן באשדוד",
-  "kosher-play": "התקנת כושר פליי באשדוד",
+  hadran: "סינון הדרן – התקנה באשדוד",
+  askan: "סינון עסקן – התקנה באשדוד",
+  "kosher-play": "כושר פליי (כשר פליי) – התקנה באשדוד",
   "basic-filtering": "סינון בסיסי לאייפון ולאנדרואיד באשדוד",
   "qin-f21-pro": "צריבת גרסה Qin F21 Pro באשדוד",
   "qin-f25": "צריבת גרסה Qin F25 באשדוד",
@@ -72,7 +76,8 @@ const ServiceDetail = () => {
   }
 
   const h1Text = seoH1Map[service.slug] || service.name;
-  const seoDesc = seoDescMap[service.slug] || service.short_desc || "";
+  const meta = META[`/services/${service.slug}`];
+  const seoDesc = meta?.description || seoDescMap[service.slug] || service.short_desc || "";
   const profile = SOLUTIONS[service.slug];
 
   const serviceJsonLd = {
@@ -99,10 +104,10 @@ const ServiceDetail = () => {
   return (
     <>
       <SEOHead
-        title={`${h1Text} – ${service.price} | FilterPhone`}
+        title={meta?.title || `${h1Text} – ${service.price} | FilterPhone`}
         description={seoDesc}
         path={`/services/${service.slug}`}
-        keywords={seoKeywordsMap[service.slug]}
+        keywords={meta?.keywords || seoKeywordsMap[service.slug]}
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(serviceJsonLd)}</script>
@@ -168,6 +173,10 @@ const ServiceDetail = () => {
                 </div>
                 <Link to="/compare" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary link-underline">
                   להשוואה מלאה בין כל המערכות
+                  <ArrowLeft className="h-4 w-4" />
+                </Link>
+                <Link to="/filtering-companies" className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-primary link-underline">
+                  ומה עם נטספארק, נטפרי, רימון ונתיב? מדריך חברות הסינון
                   <ArrowLeft className="h-4 w-4" />
                 </Link>
               </nav>
