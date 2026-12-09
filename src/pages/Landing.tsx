@@ -49,8 +49,6 @@ interface Page {
   sections: Section[];
   faqs: FaqItem[];
   related: { href: string; text: string }[];
-  /** Companies the page compares; named in its structured data. */
-  mentions?: string[];
 }
 
 const PAGES = (landings as unknown as { pages: Page[] }).pages;

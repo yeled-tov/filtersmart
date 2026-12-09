@@ -44,6 +44,38 @@ const seoKeywordsMap: Record<string, string> = {
   "qin-f25": "צריבת גרסה Qin F25, שיאומי קין, צריבת גרסה כשרה",
 };
 
+/**
+ * What the system is and how we install it, for the systems people search for
+ * by name. Every fact here is one the site states elsewhere (services, FAQs,
+ * comparison), so these paragraphs gather, they do not add.
+ */
+const brandIntro: Record<string, { h2: string; paras: string[] }> = {
+  hadran: {
+    h2: "מה זה הדרן, ואיך מתקינים אותו אצלנו",
+    paras: [
+      "הדרן (Hadran) היא מערכת סינון לטלפון שנצרבת כגרסת מערכת שלמה, ולא כאפליקציה שמותקנת מעל המערכת. לכן גם איפוס להגדרות יצרן לא מוריד אותה, וזו רמת האטימות הגבוהה ביותר שאנחנו מתקינים.",
+      "אנחנו משווקים מורשים של הדרן, ומתקינים אותה במעבדה שלנו באשדוד בתיאום מראש. ההתקנה לוקחת בין 45 ל-90 דקות ועולה 300₪, כולל הכול. ברוב המקרים אפשר לקבוע ליום הפנייה.",
+      "לפני שמגיעים: הדרן נצרבת על מכשיר מאופס או חדש, ולכן צריך לגבות מראש תמונות, אנשי קשר והודעות. שלחו לנו בוואטסאפ את דגם המכשיר, ונאשר מראש שהוא נתמך.",
+    ],
+  },
+  askan: {
+    h2: "מה זה עסקן, ואיך מתקינים אותו אצלנו",
+    paras: [
+      "עסקן (Askan) היא מערכת סינון לטלפון שנצרבת עמוק במכשיר, עם סינון תמונות חכם מבוסס AI. היא נבנתה כדי שהמכשיר ימשיך לתפקד ביום-יום ובעבודה, ולא יהפוך לסביבה סגורה שקשה לחיות איתה.",
+      "אנחנו משווקים מורשים של עסקן, ומתקינים אותה במעבדה שלנו באשדוד בתיאום מראש. ההתקנה לוקחת בין 45 ל-90 דקות ועולה 300₪, כולל הכול.",
+      "לפני שמגיעים: הצריבה נעשית על מכשיר מאופס או חדש בלבד, ולכן צריך גיבוי מלא מראש. עסקן מתאימה לדגמי אנדרואיד נבחרים, אז שלחו לנו את הדגם ונוודא התאמה.",
+    ],
+  },
+  "kosher-play": {
+    h2: "מה זה כושר פליי (כשר פליי), ואיך מתקינים אותו אצלנו",
+    paras: [
+      "כושר פליי (Kosher Play, ויש שכותבים כשר פליי) היא מערכת סינון לאנדרואיד עם חנות אפליקציות כשרה, וואטסאפ בלי תמונות פרופיל וסטטוסים, וסינון תמונות ב-VPN מקומי שלא מאט את הגלישה. צריבת MDM מונעת איפוס להגדרות יצרן והסרה של ההגנה.",
+      "אנחנו משווקים מורשים של כושר פליי, ומתקינים אותה במעבדה שלנו באשדוד. ההתקנה לוקחת כחצי שעה, עולה 70₪ ולא מוחקת את מה שיש במכשיר.",
+      "כושר פליי מתאימה למכשירי אנדרואיד נבחרים: שלחו לנו את הדגם בוואטסאפ, ונאשר התאמה מראש.",
+    ],
+  },
+};
+
 const ServiceDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const { data: services } = useServices();
@@ -79,6 +111,7 @@ const ServiceDetail = () => {
   const meta = META[`/services/${service.slug}`];
   const seoDesc = meta?.description || seoDescMap[service.slug] || service.short_desc || "";
   const profile = SOLUTIONS[service.slug];
+  const intro = brandIntro[service.slug];
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -137,6 +170,23 @@ const ServiceDetail = () => {
               </p>
             </AnimatedSection>
 
+            {intro && (
+              <AnimatedSection delay={0.04}>
+                <section className="mt-9" aria-label={intro.h2}>
+                  <h2 className="text-display-sm">{intro.h2}</h2>
+                  {intro.paras.map((para) => (
+                    <p key={para} className="mt-4 text-[1rem] leading-[1.85] text-ink-soft">{para}</p>
+                  ))}
+                  {service.slug !== "kosher-play" && (
+                    <Link to="/compare" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary link-underline">
+                      הדרן או עסקן? ההשוואה המלאה
+                      <ArrowLeft className="h-4 w-4" />
+                    </Link>
+                  )}
+                </section>
+              </AnimatedSection>
+            )}
+
             <AnimatedSection delay={0.08}>
               <div className="mt-9 rounded-lg border border-border bg-surface p-6 md:p-7">
                 <h2 className="text-display-sm">מה כלול בשירות</h2>
@@ -173,10 +223,6 @@ const ServiceDetail = () => {
                 </div>
                 <Link to="/compare" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary link-underline">
                   להשוואה מלאה בין כל המערכות
-                  <ArrowLeft className="h-4 w-4" />
-                </Link>
-                <Link to="/filtering-companies" className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-primary link-underline">
-                  ומה עם נטספארק, נטפרי, רימון ונתיב? מדריך חברות הסינון
                   <ArrowLeft className="h-4 w-4" />
                 </Link>
               </nav>

@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/filtering-companies",
+      "destination": "/compare",
+      "permanent": true
+    },
+    {
       "source": "/review",
       "destination": "https://g.page/r/Cc069nnaogpIEBI/review",
       "permanent": false
