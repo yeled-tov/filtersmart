@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import SectionHeading from "@/components/SectionHeading";
 import AnimatedSection from "@/components/AnimatedSection";
-import Reviews from "@/components/Reviews";
+import { lazy, Suspense } from "react";
 import FAQ from "@/components/FAQ";
 import FilterAdvisor from "@/components/FilterAdvisor";
 import PhoneFrame from "@/components/PhoneFrame";
@@ -19,6 +19,13 @@ import { SITE, waLink } from "@/lib/site";
 import {
   COMPARISON, FEATURE_GROUPS, FILTERPHONE, FILTER_LEVELS, HOME_FAQ, INSTALL_STEPS, SUPPORTED_MAKERS, WEB_LEVELS,
 } from "@/lib/filterphoneApp";
+import pageMeta from "@/data/pageMeta.json";
+import { useSkipEntrance } from "@/lib/firstPage";
+
+/** Search title and description, shared with scripts/prerender.mjs. */
+const META = pageMeta["/"];
+
+const Reviews = lazy(() => import("@/components/Reviews"));
 
 /**
  * The homepage.
@@ -45,6 +52,7 @@ const TOP_FEATURES = [
 const ALL_FEATURES = FEATURE_GROUPS.flatMap((g) => g.features);
 
 const Index = () => {
+  const skipEntrance = useSkipEntrance();
   const { data: services } = useServices();
   const { data: settings } = useSiteSettings();
 
@@ -152,10 +160,10 @@ const Index = () => {
   return (
     <>
       <SEOHead
-        title="FilterPhone – סינון לטלפון, סינון אינטרנט וסינון תמונות"
-        description="סינון לטלפון אנדרואיד שלא חונק אותו: סינון תמונות חכם, 4 רמות סינון אינטרנט, וואטסאפ מסונן וניהול מלא. לסמסונג, לשיאומי ולכל סמארטפון. ברוב הטלפונים בלי איפוס."
+        title={META.title}
+        description={META.description}
         path="/"
-        keywords="סינון טלפון, סינון לטלפון, סינון טלפונים, סינון אינטרנט, סינון סמארטפון, סינון לאנדרואיד, סינון תמונות, סינון גלקסי, סינון לסמסונג, סינון לשיאומי, סינון אינטרנט כשר, טלפון כשר עם אינטרנט, סמארטפון כשר, אפליקציית סינון, סינון וואטסאפ, פילטר פון, FilterPhone"
+        keywords={META.keywords}
         image={`${SITE.url}/og-home.jpg`}
         imageAlt="FilterPhone – הטלפון נשאר חכם, התוכן נשאר נקי"
       />
@@ -175,7 +183,7 @@ const Index = () => {
 
         <div className="container-custom relative grid gap-12 py-12 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-10">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={skipEntrance ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
@@ -188,7 +196,7 @@ const Index = () => {
             {/* One H1. The small line carries the search phrase; the large one carries the idea. */}
             <h1 className="mt-6 text-white">
               <span className="block text-[1.0625rem] font-bold text-white/70 md:text-lg">
-                FilterPhone — סינון לטלפון אנדרואיד
+                FilterPhone — סינון לטלפון ולסמארטפון אנדרואיד
               </span>
               <span className="mt-3 block text-display-xl">
                 הטלפון נשאר חכם.
@@ -243,7 +251,7 @@ const Index = () => {
 
           {/* The screenshots sit beside the text on wide screens; on a phone the shortcuts come first. */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={skipEntrance ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="hidden items-end justify-center gap-5 lg:col-span-5 lg:flex"
@@ -301,6 +309,27 @@ const Index = () => {
               );
             })}
           </ul>
+
+          {/* The pages people search for, linked with the words they search with. */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-1 gap-y-2 text-[0.875rem]">
+            <span className="ml-2 font-bold text-ink">לפי נושא:</span>
+            {[
+              { to: "/internet-filtering", text: "סינון אינטרנט לפלאפון" },
+              { to: "/samsung-filtering", text: "סינון לגלקסי" },
+              { to: "/xiaomi-filtering", text: "סינון לשיאומי" },
+              { to: "/kosher-phone", text: "סמארטפון כשר" },
+              { to: "/phone-filtering", text: "איזה סינון מומלץ" },
+              { to: "/compare", text: "הדרן או עסקן" },
+            ].map((t) => (
+              <Link
+                key={t.to}
+                to={t.to}
+                className="rounded-full border border-border bg-surface-sunken px-3 py-1.5 font-semibold text-ink-soft transition-colors hover:border-primary/50 hover:text-primary"
+              >
+                {t.text}
+              </Link>
+            ))}
+          </div>
         </div>
       </nav>
 
@@ -701,7 +730,10 @@ const Index = () => {
       {/* -------------------------------------------------------- Advisor */}
       <FilterAdvisor />
 
-      <Reviews />
+      {/* Below the fold, with its own form library: loaded after the page shows. */}
+      <Suspense fallback={null}>
+        <Reviews />
+      </Suspense>
 
       {/* ------------------------------------------------------------ FAQ */}
       <FAQ

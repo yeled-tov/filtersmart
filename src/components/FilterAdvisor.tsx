@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { toast } from "sonner";
 import { SITE, waLink } from "@/lib/site";
 import {
@@ -253,6 +253,7 @@ const LeadForm = ({ answers, top }: { answers: AdvisorAnswers; top: Recommendati
     if (phone.replace(/\D/g, "").length < 9) return toast.error("מספר טלפון לא תקין");
 
     setSending(true);
+    const supabase = await getSupabase();
     const { error } = await supabase
       .from("contact_submissions")
       .insert({ name: name.trim(), phone: phone.trim(), message: note });
@@ -397,7 +398,7 @@ const FilterAdvisor = () => {
           </div>
 
           <div className="p-5 md:p-7">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               {!finished ? (
                 <motion.div
                   key={step.key}

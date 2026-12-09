@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { services as staticServices } from "@/data/services";
 
 export interface ServiceRow {
@@ -41,6 +41,7 @@ export const fallbackServices: ServiceRow[] = staticServices.map((s, i) => ({
 
 const fetchServices = async (): Promise<ServiceRow[]> => {
   try {
+    const supabase = await getSupabase();
     const { data, error } = await supabase
       .from("services")
       .select("*")

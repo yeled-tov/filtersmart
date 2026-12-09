@@ -370,7 +370,12 @@ const Install = () => {
   const { hash } = useLocation();
   const navigate = useNavigate();
   const phone = useIsPhone();
-  const route = useMemo(() => parseHash(hash), [hash]);
+  // The page arrives as prerendered HTML of the start screen, and the server never
+  // sees the #step part of the address. The first render must match that HTML, so
+  // the step is read once the page has been taken over.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const route = useMemo(() => (mounted ? parseHash(hash) : { maker: null, step: null }), [hash, mounted]);
 
   const [picked, setPicked] = useState<Maker>("other");
   const [detected, setDetected] = useState(false);

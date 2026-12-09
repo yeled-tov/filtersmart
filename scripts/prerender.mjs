@@ -4,9 +4,9 @@
 //
 // Output: dist/<route>/index.html (Vercel serves static files before applying SPA rewrites)
 
-import { readFile, writeFile, mkdir, readdir, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, stat, rm } from "node:fs/promises";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 import { landingSchema } from "../src/lib/landingSchema.js";
 
@@ -214,7 +214,7 @@ const routes = [
       "סינון לטלפון אנדרואיד שלא חונק אותו: סינון תמונות חכם, 4 רמות סינון אינטרנט, וואטסאפ מסונן וניהול מלא. לסמסונג, לשיאומי ולכל סמארטפון. ברוב הטלפונים בלי איפוס.",
     keywords:
       "סינון טלפון, סינון לטלפון, סינון טלפונים, סינון אינטרנט, סינון סמארטפון, סינון לאנדרואיד, סינון תמונות, סינון גלקסי, סינון לסמסונג, סינון לשיאומי, סינון אינטרנט כשר, טלפון כשר עם אינטרנט, סמארטפון כשר, אפליקציית סינון, סינון וואטסאפ, פילטר פון, FilterPhone",
-    h1: "FilterPhone — סינון לטלפון אנדרואיד: הטלפון נשאר חכם, התוכן נשאר נקי",
+    h1: "FilterPhone — סינון לטלפון ולסמארטפון אנדרואיד: הטלפון נשאר חכם, התוכן נשאר נקי",
     lead: "סינון תמונות חכם בזמן אמת, רמות גלישה לבחירה, וואטסאפ מסונן — ניהול מלא מרחוק, והתקנה אוטומטית ברוב הטלפונים בלי איפוס ובלי מחיקת חשבונות. אנדרואיד 8 ומעלה.",
     sections: [
       {
@@ -448,7 +448,7 @@ const routes = [
       "מחירון מלא ושקוף: סינון בסיסי 100₪, כושר פליי 70₪, הדרן 300₪, עסקן 300₪, צריבת גרסה Qin 70₪. מה כלול בכל פתרון, כמה זמן ההתקנה לוקחת ומה קורה לנתונים שבמכשיר.",
     keywords:
       "מחיר סינון טלפון, כמה עולה סינון טלפון, מחירון סינון, מחיר הדרן, מחיר עסקן, מחיר כושר פליי",
-    h1: "מחירון סינון טלפונים וצריבת גרסאות – FilterPhone אשדוד",
+    h1: "כמה עולה סינון לטלפון? מחירון סינון טלפונים וצריבת גרסאות",
     lead: "כל המחירים כוללים התקנה, בלי עלויות נסתרות.",
     sections: [
       {
@@ -475,7 +475,7 @@ const routes = [
       "השוואה מלאה בין מערכות הסינון בישראל: הדרן, עסקן, כושר פליי וסינון בסיסי. רמת סינון, עמידות לאיפוס, מה קורה לנתונים, מחיר ולמי כל מערכת מתאימה.",
     keywords:
       "הדרן או עסקן, השוואת מערכות סינון, מה ההבדל בין הדרן לעסקן, כושר פליי מול הדרן, איזה סינון הכי טוב",
-    h1: "השוואת מערכות סינון – הדרן, עסקן, כושר פליי וסינון בסיסי",
+    h1: "הדרן או עסקן, או כושר פליי? השוואת מערכות סינון",
     lead: "אנחנו עובדים מול כל חברות הסינון, ולכן ההשוואה כאן אומרת את זה כמו שזה.",
     sections: [
       {
@@ -763,7 +763,7 @@ const routes = [
       "FilterTube – אפליקציה אחת בעברית לאנדרואיד ובה יוטיוב מסונן וגם יוטיוב מיוזיק מסונן, להורדה חינם. שלוש רמות סינון, מצב הכל כאודיו, מיקסים, נגן ברקע, הורדות אופליין, קוד הורים וללא פרסומות. חלופה חוקית לאפליקציות יוטיוב פרוצות.",
     keywords:
       "יוטיוב מסונן, יוטיוב מסונן להורדה, יוטיוב כשר, יוטיוב פרוץ, יוטיוב פרוץ להורדה, יוטיוב APK, FilterTube, FilterTube APK, FilterMusic, פילטר טיוב, יוטיוב מיוזיק מסונן, יוטיוב עם מיוזיק, יוטיוב מיוזיק כשר, מוזיקה כשרה אפליקציה, נגן מוזיקה כשר, YouTube Vanced חלופה, YouTube ReVanced עברית, NewPipe עברית, סינון יוטיוב, סינון ליוטיוב, יוטיוב לילדים, יוטיוב לחרדים, יוטיוב דתי, יוטיוב ללא פרסומות, נגן יוטיוב ברקע, יוטיוב אופליין, אפליקציית יוטיוב מסונן לאנדרואיד",
-    h1: "FilterTube – יוטיוב ויוטיוב מיוזיק מסוננים להורדה (APK)",
+    h1: "FilterTube — יוטיוב כשר ומסונן להורדה, ללא פרסומות: יוטיוב ומיוזיק, אחרי סינון",
     lead: "FilterTube היא אפליקציית אנדרואיד אחת ובה שני עולמות: FilterTube – יוטיוב מסונן, ו-FilterMusic – יוטיוב מיוזיק מסונן. מחליפים ביניהם במתג אחד. שלוש רמות סינון, קוד הורים שנועל אותן, מצב ״הכל כאודיו״ ונגן ברקע – וללא פרסומות ותגובות. חלופה חוקית לאפליקציות יוטיוב פרוצות. 30 יום פרימיום חינם.",
     sections: [
       {
@@ -1002,6 +1002,94 @@ function buildFallback(route) {
   </div>`;
 }
 
+// Each page is its own chunk (see src/App.tsx). Without a hint the browser only
+// learns it needs that chunk after the main bundle has run, so the two download one
+// after the other. A modulepreload for the page's chunk, and for what it imports,
+// lets them download together. Read from Vite's manifest.
+const PAGE_MODULES = [
+  [/^\/filtertube$/, "src/pages/FilterTube.tsx"],
+  [/^\/filterphone$/, "src/pages/FilterPhoneApp.tsx"],
+  [/^\/install$/, "src/pages/Install.tsx"],
+  [/^\/services$/, "src/pages/Services.tsx"],
+  [/^\/services\/.+/, "src/pages/ServiceDetail.tsx"],
+  [/^\/pricing$/, "src/pages/Pricing.tsx"],
+  [/^\/compare$/, "src/pages/Compare.tsx"],
+  [/^\/about$/, "src/pages/About.tsx"],
+  [/^\/contact$/, "src/pages/Contact.tsx"],
+  [/^\/blog$/, "src/pages/Blog.tsx"],
+  [/^\/blog\/.+/, "src/pages/BlogPost.tsx"],
+  [/^\/privacy$/, "src/pages/PrivacyPolicy.tsx"],
+  [/^\/refund-policy$/, "src/pages/RefundPolicy.tsx"],
+  [/^\/(phone-filtering|internet-filtering|samsung-filtering|xiaomi-filtering|kosher-phone)$/, "src/pages/Landing.tsx"],
+];
+
+async function loadManifest() {
+  const file = path.join(distDir, ".vite", "manifest.json");
+  try {
+    return JSON.parse(await readFile(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function preloadsFor(routePath, manifest) {
+  if (!manifest) return [];
+  const entry = PAGE_MODULES.find(([re]) => re.test(routePath));
+  if (!entry || !manifest[entry[1]]) return [];
+  // The main bundle and what it imports statically are already loaded by index.html.
+  const main = Object.values(manifest).find((m) => m.isEntry);
+  const loaded = new Set([main?.file, ...(main?.imports ?? []).map((k) => manifest[k]?.file)]);
+  const files = new Set();
+  const walk = (key) => {
+    const m = manifest[key];
+    if (!m || files.has(m.file)) return;
+    files.add(m.file);
+    (m.imports ?? []).forEach(walk);
+  };
+  walk(entry[1]);
+  return [...files].filter((f) => f && !loaded.has(f));
+}
+
+// Private pages stay client-rendered. So do the blog pages: their content comes
+// from the database, which the build-time render does not query, so their real
+// HTML would be an empty shell; the crawler summary built from the posts is better.
+function ssrEligible(route) {
+  return !route.noindex && route.path !== "/blog" && !route.path.startsWith("/blog/");
+}
+
+async function loadRenderer() {
+  const file = path.resolve(__dirname, "..", "dist-ssr", "entry-server.js");
+  try {
+    await stat(file);
+  } catch {
+    console.warn("[prerender] dist-ssr/entry-server.js not found; pages stay client-rendered.");
+    return null;
+  }
+  try {
+    const mod = await import(pathToFileURL(file).href);
+    return mod.render;
+  } catch (err) {
+    console.warn("[prerender] could not load the server renderer; pages stay client-rendered:", err?.message ?? err);
+    return null;
+  }
+}
+
+// The site's single stylesheet, put straight into each page. As a separate file it
+// blocks the first paint for a whole extra round trip on a phone; inline, the page
+// draws as soon as its HTML arrives. It is about 19KB compressed.
+async function inlineStylesheet(template) {
+  const m = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+  if (!m) return template;
+  try {
+    const css = await readFile(path.join(distDir, m[1]), "utf8");
+    // A "</style" inside the CSS would end the element early.
+    if (/<\/style/i.test(css)) return template;
+    return template.replace(m[0], () => `<style>${css}</style>`);
+  } catch {
+    return template;
+  }
+}
+
 // Inject route-specific metadata into the built index.html template
 function injectRoute(template, route) {
   const fullUrl = `${SITE_URL}${route.path === "/" ? "/" : route.path}`;
@@ -1135,6 +1223,24 @@ function injectRoute(template, route) {
   // The attributes may be spread over several lines, so match the opening tag
   // by its id rather than by exact spacing; the block itself contains no nested
   // <div>, so the first `</div></div>` pair closes it and then #root.
+  if (route.preloads?.length) {
+    const links = route.preloads
+      .map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`)
+      .join("\n    ");
+    html = html.replace("</head>", `  ${links}\n  </head>`);
+  }
+
+  // A page rendered by src/entry-server.tsx replaces the whole of #root: real,
+  // visible content that React takes over in place (data-ssr tells src/main.tsx
+  // to hydrate). Nothing else may sit inside #root, or hydration would not match.
+  if (route.ssrHtml) {
+    const rootPattern = /<div id="root">[\s\S]*?<div\s[^>]*id="seo-fallback"[\s\S]*?<\/div>\s*<\/div>/;
+    if (!rootPattern.test(html)) {
+      throw new Error(`[prerender] Could not find #root with its fallback for ${route.path}.`);
+    }
+    return html.replace(rootPattern, () => `<div id="root" data-ssr="${route.path}">${route.ssrHtml}</div>`);
+  }
+
   const fallback = buildFallback(route);
   const fallbackPattern = /<div\s[^>]*id="seo-fallback"[\s\S]*?<\/div>\s*<\/div>/;
   if (!fallbackPattern.test(html)) {
@@ -1327,10 +1433,24 @@ async function writeSitemap(allRoutes) {
   console.log(`[prerender] wrote sitemap.xml (${indexable.length} URLs).`);
 }
 
+// Titles and descriptions of the main pages live in src/data/pageMeta.json, which
+// the pages read too, so the static HTML and the rendered page always agree.
+function applyPageMeta(list) {
+  const meta = readJson("src/data/pageMeta.json");
+  for (const r of list) {
+    const m = meta[r.path];
+    if (!m) continue;
+    r.title = m.title;
+    r.description = m.description;
+    if (m.keywords) r.keywords = m.keywords;
+  }
+  return list;
+}
+
 async function main() {
   let template;
   try {
-    template = await readFile(indexPath, "utf8");
+    template = await inlineStylesheet(await readFile(indexPath, "utf8"));
   } catch (err) {
     console.error(`[prerender] Could not read ${indexPath}:`, err.message);
     process.exit(1);
@@ -1349,7 +1469,27 @@ async function main() {
       ];
     }
   }
-  const allRoutes = [...routes, ...blogRoutes];
+  const allRoutes = applyPageMeta([...routes, ...blogRoutes]);
+  const manifest = await loadManifest();
+  for (const r of allRoutes) r.preloads = preloadsFor(r.path, manifest);
+
+  // Render each public page to real HTML (see src/entry-server.tsx). A page that
+  // fails to render keeps the previous behaviour — drawn in the browser, with the
+  // hidden crawler summary — so one broken page can never break the build.
+  const render = await loadRenderer();
+  if (render) {
+    let rendered = 0;
+    for (const r of allRoutes) {
+      if (!ssrEligible(r)) continue;
+      try {
+        r.ssrHtml = await render(r.path);
+        rendered++;
+      } catch (err) {
+        console.warn(`[prerender] could not render ${r.path}, keeping the client-rendered page:`, err?.message ?? err);
+      }
+    }
+    console.log(`[prerender] rendered ${rendered} pages to HTML.`);
+  }
 
   let generated = 0;
   for (const route of allRoutes) {
@@ -1368,6 +1508,9 @@ async function main() {
   }
 
   await writeSitemap(allRoutes);
+
+  // The manifest was only needed here; it should not be published with the site.
+  await rm(path.join(distDir, ".vite"), { recursive: true, force: true });
 
   console.log(`[prerender] Generated ${generated} static HTML files.`);
 }

@@ -12,15 +12,20 @@ const Logo = ({ inverse = false, className = "" }: LogoProps) => (
     className={`group flex items-center gap-3 ${className}`}
     aria-label="FilterPhone – לדף הבית"
   >
-    <img
-      src="/logo.png"
-      alt=""
-      width={40}
-      height={40}
-      loading="eager"
-      decoding="async"
-      className="h-10 w-10 rounded-lg object-contain"
-    />
+    {/* A 96px copy, sharp at 40px on a 2x screen. The 512px logo.png is 100KB and
+        stays only for structured data and app icons. */}
+    <picture className="shrink-0">
+      <source type="image/webp" srcSet="/logo-96.webp" />
+      <img
+        src="/logo-96.png"
+        alt=""
+        width={40}
+        height={40}
+        loading="eager"
+        decoding="async"
+        className="h-10 w-10 rounded-lg object-contain"
+      />
+    </picture>
     <span className="flex flex-col leading-none">
       <span
         className={`text-[1.0625rem] font-extrabold tracking-tight ${

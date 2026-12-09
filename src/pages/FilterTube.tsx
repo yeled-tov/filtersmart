@@ -16,6 +16,11 @@ import ReleaseStatus from "@/components/filtertube/ReleaseStatus";
 import { useFilterTubeRelease } from "@/hooks/useFilterTubeRelease";
 import { SITE, waLink } from "@/lib/site";
 import { apkUrlFor } from "@/lib/filtertubeRelease";
+import pageMeta from "@/data/pageMeta.json";
+import { useSkipEntrance } from "@/lib/firstPage";
+
+/** Search title and description, shared with scripts/prerender.mjs. */
+const META = pageMeta["/filtertube"];
 
 /* App screenshots, bundled in /public/filtertube so they work on any host. */
 const SHOTS = {
@@ -270,6 +275,7 @@ const ShowcaseRow = ({
 /* ------------------------------------------------------------------ */
 
 const FilterTube = () => {
+  const skipEntrance = useSkipEntrance();
   const { payload, isLive } = useFilterTubeRelease();
   const stable = payload?.stable ?? null;
   // The APK now comes from the app's hosting mirror, which stays reachable once
@@ -324,10 +330,10 @@ const FilterTube = () => {
   return (
     <div className="theme-filtertube bg-background text-foreground">
       <SEOHead
-        title="FilterTube (פילטר טיוב) – יוטיוב ויוטיוב מיוזיק מסוננים, להורדה APK"
-        description="FilterTube (פילטר טיוב) – אפליקציה אחת בעברית לאנדרואיד ובה יוטיוב מסונן וגם יוטיוב מיוזיק מסונן, להורדה חינם. שלוש רמות סינון, מצב הכל כאודיו, מיקסים, נגן ברקע, הורדות אופליין, קוד הורים וללא פרסומות. חלופה חוקית ובטוחה לאפליקציות יוטיוב פרוצות."
+        title={META.title}
+        description={META.description}
         path="/filtertube"
-        keywords="פילטר טיוב, FilterTube, FilterMusic, יוטיוב מסונן, יוטיוב כשר, סינון ליוטיוב, סינון יוטיוב, יוטיוב מיוזיק מסונן, יוטיוב עם מיוזיק, יוטיוב מיוזיק כשר, יוטיוב מסונן להורדה, אפליקציית יוטיוב כשרה, יוטיוב ללא פרסומות, יוטיוב לילדים, מוזיקה יהודית אפליקציה, יוטיוב פרוץ חלופה, נגן מוזיקה כשר, יוטיוב כשר להורדה, אפליקציה יוטיוב כשר, יוטיוב כשר הדרן, יוטיוב מיוזיק פרוץ, יוטיוב ללא פרסומות apk"
+        keywords={META.keywords}
         image={`${SITE.url}/filtertube-og.jpg`}
         imageAlt="FilterTube – יוטיוב ויוטיוב מיוזיק מסוננים, אפליקציה לאנדרואיד"
       />
@@ -347,7 +353,7 @@ const FilterTube = () => {
 
         <div className="container-custom relative grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-10">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={skipEntrance ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
@@ -360,9 +366,15 @@ const FilterTube = () => {
               אפליקציה משלנו · 30 יום פרימיום חינם
             </span>
 
-            <h1 className="mt-6 text-display-xl text-ink">
-              יוטיוב ומיוזיק,
-              <span className="mt-1 block text-primary">אחרי סינון.</span>
+            {/* One H1. The small line carries the search phrase; the large one carries the idea. */}
+            <h1 className="mt-6 text-ink">
+              <span className="block text-[1.0625rem] font-bold text-ink-soft md:text-lg">
+                FilterTube — יוטיוב כשר ומסונן להורדה, ללא פרסומות
+              </span>
+              <span className="mt-3 block text-display-xl">
+                יוטיוב ומיוזיק,
+                <span className="mt-1 block text-primary">אחרי סינון.</span>
+              </span>
             </h1>
 
             <p className="mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-ink-soft">
@@ -409,7 +421,7 @@ const FilterTube = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={skipEntrance ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="flex items-end justify-center gap-4 lg:col-span-6 lg:gap-6"
@@ -809,9 +821,30 @@ const FilterTube = () => {
                 <div>
                   <h2 className="text-lg font-bold text-ink">רוצים לסנן גם את הטלפון עצמו?</h2>
                   <p className="mt-1.5 max-w-xl text-[0.9375rem] leading-relaxed text-ink-soft">
-                    FilterPhone היא מעבדה באשדוד לסינון טלפונים – משווק מורשה של הדרן, עסקן וכושר פליי,
-                    וצריבת גרסאות כשרות למכשירי שיאומי Qin.
+                    FilterTube מסננת את היוטיוב. את שאר הטלפון מסננת{" "}
+                    <Link to="/" className="font-semibold text-primary underline underline-offset-4">
+                      FilterPhone, הסינון לטלפון שלנו
+                    </Link>
+                    : אינטרנט, תמונות, וואטסאפ ואפליקציות. ויש גם מעבדה באשדוד, משווק מורשה של הדרן, עסקן
+                    וכושר פליי.
                   </p>
+                  <ul className="mt-3 flex flex-wrap gap-2 text-[0.8125rem]">
+                    {[
+                      { to: "/internet-filtering", text: "סינון אינטרנט לפלאפון" },
+                      { to: "/kosher-phone", text: "סמארטפון כשר" },
+                      { to: "/samsung-filtering", text: "סינון לגלקסי" },
+                      { to: "/phone-filtering", text: "איזה סינון מומלץ" },
+                    ].map((t) => (
+                      <li key={t.to}>
+                        <Link
+                          to={t.to}
+                          className="block rounded-full border border-border bg-surface-sunken px-3 py-1 font-semibold text-ink-soft hover:border-primary/50 hover:text-primary"
+                        >
+                          {t.text}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
               <div className="flex shrink-0 flex-wrap gap-2.5">

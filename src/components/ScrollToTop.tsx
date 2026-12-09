@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 /**
@@ -7,8 +7,15 @@ import { useLocation } from "react-router-dom";
  */
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
+  const first = useRef(true);
 
   useEffect(() => {
+    // On the first page the browser has already placed the page: it arrives as
+    // HTML, so a visitor may have scrolled before React took over, and jumping
+    // back to the top then would be wrong.
+    const isFirst = first.current;
+    first.current = false;
+
     if (hash) {
       // The target may not be mounted yet on a cross-page jump.
       const id = hash.slice(1);
@@ -23,7 +30,7 @@ const ScrollToTop = () => {
       }
       return;
     }
-    window.scrollTo(0, 0);
+    if (!isFirst) window.scrollTo(0, 0);
   }, [pathname, hash]);
 
   return null;

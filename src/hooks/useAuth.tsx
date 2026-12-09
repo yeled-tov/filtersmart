@@ -1,6 +1,13 @@
-import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
-import { Session, User } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+  useCallback,
+} from "react";
+import type { Session, User } from "@supabase/supabase-js";
+import { getSupabase } from "@/integrations/supabase/lazy";
 
 interface AuthContextType {
   session: Session | null;
@@ -21,6 +28,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const checkAdmin = useCallback(async (userId: string) => {
     try {
+      const supabase = await getSupabase();
       const { data } = await supabase
         .from("user_roles")
         .select("role")
@@ -35,57 +43,72 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     let mounted = true;
+    let unsubscribe: (() => void) | undefined;
 
-    // First get the current session
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
+    // The client is loaded on demand, so the session check starts once it arrives
+    // instead of holding up the first paint of every page.
+    getSupabase().then((supabase) => {
       if (!mounted) return;
-      
-      setSession(session);
-      setUser(session?.user ?? null);
-      
-      if (session?.user) {
-        await checkAdmin(session.user.id);
-      }
-      
-      setLoading(false);
-    });
 
-    // Then listen for changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
+      // First get the current session
+      supabase.auth.getSession().then(async ({ data: { session } }) => {
         if (!mounted) return;
-        
+
         setSession(session);
         setUser(session?.user ?? null);
-        
+
+        if (session?.user) {
+          await checkAdmin(session.user.id);
+        }
+
+        setLoading(false);
+      });
+
+      // Then listen for changes
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange(async (event, session) => {
+        if (!mounted) return;
+
+        setSession(session);
+        setUser(session?.user ?? null);
+
         if (session?.user) {
           await checkAdmin(session.user.id);
         } else {
           setIsAdmin(false);
         }
-        
+
         setLoading(false);
-      }
-    );
+      });
+      unsubscribe = () => subscription.unsubscribe();
+    });
 
     return () => {
       mounted = false;
-      subscription.unsubscribe();
+      unsubscribe?.();
     };
   }, [checkAdmin]);
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const supabase = await getSupabase();
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
     return { error: error as Error | null };
   };
 
   const signOut = async () => {
+    const supabase = await getSupabase();
     await supabase.auth.signOut();
     setIsAdmin(false);
   };
 
   return (
-    <AuthContext.Provider value={{ session, user, isAdmin, loading, signIn, signOut }}>
+    <AuthContext.Provider
+      value={{ session, user, isAdmin, loading, signIn, signOut }}
+    >
       {children}
     </AuthContext.Provider>
   );

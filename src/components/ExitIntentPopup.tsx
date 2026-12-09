@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { X, ShieldCheck } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { toast } from "sonner";
 
 const EXIT_FLAG = "fp_exit_popup_shown";
@@ -45,6 +45,7 @@ const ExitIntentPopup = () => {
       return;
     }
     setSending(true);
+    const supabase = await getSupabase();
     const { error } = await supabase.from("contact_submissions").insert({
       name: name.trim(),
       phone: phone.trim(),
