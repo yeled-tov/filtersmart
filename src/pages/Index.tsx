@@ -334,6 +334,7 @@ const Index = () => {
               { to: "/kosher-phone", text: "סמארטפון כשר" },
               { to: "/phone-filtering", text: "איזה סינון מומלץ" },
               { to: "/compare", text: "הדרן או עסקן" },
+              { to: "/filtering-companies", text: "חברות סינון" },
             ].map((t) => (
               <Link
                 key={t.to}
@@ -881,6 +882,7 @@ const Index = () => {
                 מערכת – הפתרונות החזקים ביותר, שדורשים מכשיר מאופס וגיבוי מראש.
                 <strong> צריבת גרסה למכשירי Qin</strong> עולה 70₪. את הפירוט המלא אפשר לראות
                 ב<Link to="/pricing">מחירון</Link>, ואת ההבדלים בין המערכות ב<Link to="/compare">עמוד ההשוואה</Link>.
+                מה ההבדל בינן לבין נטספארק, נטפרי, רימון או אתרוג? זה מוסבר ב<Link to="/filtering-companies">מדריך חברות הסינון</Link>.
               </p>
 
               <h3>איך בוחרים את רמת הסינון הנכונה</h3>
