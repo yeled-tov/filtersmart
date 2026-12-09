@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import SectionHeading from "@/components/SectionHeading";
 import AnimatedSection from "@/components/AnimatedSection";
-import { lazy, Suspense } from "react";
+import { lazy, memo, Suspense } from "react";
 import FAQ from "@/components/FAQ";
 import FilterAdvisor from "@/components/FilterAdvisor";
 import PhoneFrame from "@/components/PhoneFrame";
@@ -26,6 +26,20 @@ import { useSkipEntrance } from "@/lib/firstPage";
 const META = pageMeta["/"];
 
 const Reviews = lazy(() => import("@/components/Reviews"));
+
+/**
+ * The reviews block loads after the page. Memoised so the homepage re-rendering —
+ * when the services and settings arrive from the database — does not reach into
+ * it while its code is still downloading: React would then discard its
+ * prerendered HTML and draw it again (React error 421).
+ */
+const ReviewsSection = memo(function ReviewsSection() {
+  return (
+    <Suspense fallback={null}>
+      <Reviews />
+    </Suspense>
+  );
+});
 
 /**
  * The homepage.
@@ -731,9 +745,7 @@ const Index = () => {
       <FilterAdvisor />
 
       {/* Below the fold, with its own form library: loaded after the page shows. */}
-      <Suspense fallback={null}>
-        <Reviews />
-      </Suspense>
+      <ReviewsSection />
 
       {/* ------------------------------------------------------------ FAQ */}
       <FAQ
