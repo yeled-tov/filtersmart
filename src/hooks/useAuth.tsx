@@ -1,5 +1,6 @@
 import {
   createContext,
+  startTransition,
   useContext,
   useEffect,
   useState,
@@ -35,9 +36,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         .eq("user_id", userId)
         .eq("role", "admin")
         .maybeSingle();
-      setIsAdmin(!!data);
+      startTransition(() => setIsAdmin(!!data));
     } catch {
-      setIsAdmin(false);
+      startTransition(() => setIsAdmin(false));
     }
   }, []);
 
@@ -47,6 +48,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     // The client is loaded on demand, so the session check starts once it arrives
     // instead of holding up the first paint of every page.
+    //
+    // Every state change below is a transition. The session can come back while the
+    // prerendered page is still being taken over (its code still downloading); an
+    // ordinary update would make React discard that HTML and draw the page again
+    // (React error 421), a transition lets it finish first.
     getSupabase().then((supabase) => {
       if (!mounted) return;
 
@@ -54,14 +60,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       supabase.auth.getSession().then(async ({ data: { session } }) => {
         if (!mounted) return;
 
-        setSession(session);
-        setUser(session?.user ?? null);
+        startTransition(() => {
+          setSession(session);
+          setUser(session?.user ?? null);
+        });
 
         if (session?.user) {
           await checkAdmin(session.user.id);
         }
 
-        setLoading(false);
+        startTransition(() => setLoading(false));
       });
 
       // Then listen for changes
@@ -70,16 +78,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       } = supabase.auth.onAuthStateChange(async (event, session) => {
         if (!mounted) return;
 
-        setSession(session);
-        setUser(session?.user ?? null);
+        startTransition(() => {
+          setSession(session);
+          setUser(session?.user ?? null);
+        });
 
         if (session?.user) {
           await checkAdmin(session.user.id);
         } else {
-          setIsAdmin(false);
+          startTransition(() => setIsAdmin(false));
         }
 
-        setLoading(false);
+        startTransition(() => setLoading(false));
       });
       unsubscribe = () => subscription.unsubscribe();
     });
