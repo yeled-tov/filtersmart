@@ -13,8 +13,6 @@ export function landingSchema(page, siteUrl) {
     isPartOf: { "@id": `${base}/#website` },
     publisher: { "@id": `${base}/#business` },
     about: { "@type": "Thing", name: page.crumb },
-    // Companies a page compares, by name only: no URLs we have not verified.
-    ...(page.mentions ? { mentions: page.mentions.map((name) => ({ "@type": "Organization", name })) } : {}),
     ...(page.slug === "phone-filtering" ? {
       mainEntity: {
         "@type": "ItemList",

@@ -84,7 +84,6 @@ export const AppRoutes = () => (
           <Route path="/samsung-filtering" element={<Landing slug="samsung-filtering" />} />
           <Route path="/xiaomi-filtering" element={<Landing slug="xiaomi-filtering" />} />
           <Route path="/kosher-phone" element={<Landing slug="kosher-phone" />} />
-          <Route path="/filtering-companies" element={<Landing slug="filtering-companies" />} />
         </Route>
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin" element={<Admin />} />
