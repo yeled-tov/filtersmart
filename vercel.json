@@ -1,6 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/review",
+      "destination": "https://g.page/r/Cc069nnaogpIEBI/review",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/filtertube-releases.json",
