@@ -35,7 +35,7 @@ export const fallbackServices: ServiceRow[] = staticServices.map((s, i) => ({
   features: s.features,
   visible: true,
   sort_order: i + 1,
-  is_popular: s.slug === "askan",
+  is_popular: s.slug === "kosher-play",
   emoji_icon: null,
 }));
 
@@ -54,10 +54,13 @@ const fetchServices = async (): Promise<ServiceRow[]> => {
       console.warn("[useServices] No services returned, using fallback");
       return fallbackServices;
     }
-    return data.map((s) => ({
-      ...s,
-      features: Array.isArray(s.features) ? (s.features as string[]) : [],
-    }));
+    // Services switched off in the admin panel stay out of the public site.
+    return data
+      .filter((s) => s.visible !== false)
+      .map((s) => ({
+        ...s,
+        features: Array.isArray(s.features) ? (s.features as string[]) : [],
+      }));
   } catch (err) {
     console.error("[useServices] Unexpected error:", err);
     return fallbackServices;

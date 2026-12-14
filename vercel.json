@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/services/hadran",
+      "destination": "/compare",
+      "permanent": true
+    },
+    {
+      "source": "/services/askan",
+      "destination": "/compare",
+      "permanent": true
+    },
+    {
       "source": "/filtering-companies",
       "destination": "/compare",
       "permanent": true

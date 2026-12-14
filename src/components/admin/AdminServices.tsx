@@ -225,11 +225,11 @@ const AdminServices = () => {
           <div className="space-y-4 mt-6" dir="rtl">
             <div>
               <label className="text-sm font-medium text-foreground mb-1.5 block">שם השירות</label>
-              <Input value={form.name} onChange={(e) => updateForm({ name: e.target.value })} placeholder="לדוגמה: הדרן" />
+              <Input value={form.name} onChange={(e) => updateForm({ name: e.target.value })} placeholder="לדוגמה: כושר פליי" />
             </div>
             <div>
               <label className="text-sm font-medium text-foreground mb-1.5 block">Slug (אנגלית)</label>
-              <Input value={form.slug} onChange={(e) => updateForm({ slug: e.target.value })} dir="ltr" placeholder="hadran" />
+              <Input value={form.slug} onChange={(e) => updateForm({ slug: e.target.value })} dir="ltr" placeholder="kosher-play" />
             </div>
             <div>
               <label className="text-sm font-medium text-foreground mb-1.5 block">תיאור קצר</label>

@@ -17,7 +17,7 @@ const valueProps = [
   {
     icon: BadgeCheck,
     title: "משווק מורשה, לא מתווך",
-    body: "אנחנו מורשים רשמית להתקין הדרן, עסקן וכושר פליי. הצריבה נעשית כאן, במעבדה, ולא נשלחת לאף אחד אחר.",
+    body: "אנחנו מורשים רשמית להתקין את כושר פליי. ההתקנה נעשית כאן, במעבדה, ולא נשלחת לאף אחד אחר.",
   },
   {
     icon: Smartphone,
@@ -27,7 +27,7 @@ const valueProps = [
   {
     icon: Clock3,
     title: "התקנה ביום הפנייה",
-    body: "סינון בסיסי מוכן תוך חמש דקות. צריבה מלאה של הדרן או עסקן – בין 45 ל-90 דקות, בתיאום מראש.",
+    body: "סינון בסיסי מוכן תוך חמש דקות. כושר פליי – כחצי שעה, וצריבת גרסה ל-Qin – בין 30 ל-60 דקות, בתיאום מראש.",
   },
   {
     icon: Wrench,
@@ -44,7 +44,7 @@ export const LabIntro = () => {
   const heroSubtitle = settings?.hero_subtitle || "וצריבת גרסאות, באשדוד";
   const heroDesc =
     settings?.hero_description ||
-    "משווק מורשה של הדרן, עסקן וכושר פליי. מתקינים סינון לאייפון, לגלקסי, לכל אנדרואיד, לטאבלט ולמחשב – וצורבים גרסאות כשרות למכשירי שיאומי Qin.";
+    "משווק מורשה של כושר פליי. מתקינים סינון לאייפון, לגלקסי, לכל אנדרואיד, לטאבלט ולמחשב – וצורבים גרסאות כשרות למכשירי שיאומי Qin.";
 
   return (
     <section className="border-t border-border" aria-label="המעבדה שלנו">
@@ -52,7 +52,7 @@ export const LabIntro = () => {
         <AnimatedSection className="max-w-3xl">
           <span className="flex w-fit items-center gap-2 rounded-sm border border-border bg-surface-sunken px-3 py-1.5 text-[0.8125rem] font-semibold text-ink-soft">
             <ShieldCheck className="h-4 w-4 text-primary/70" />
-            משווק מורשה · הדרן · עסקן · כושר פליי
+            משווק מורשה · כושר פליי
           </span>
 
           <h2 className="mt-5 text-display-lg text-ink">
