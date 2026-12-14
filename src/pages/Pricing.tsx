@@ -13,7 +13,7 @@ import pageMeta from "@/data/pageMeta.json";
 /** Search title and description, shared with scripts/prerender.mjs. */
 const META = pageMeta["/pricing"];
 
-const ORDER = ["kosher-play", "basic-filtering", "filterphone", "hadran", "askan", "qin-f21-pro", "qin-f25"];
+const ORDER = ["kosher-play", "basic-filtering", "filterphone", "qin-f21-pro", "qin-f25"];
 
 /** The system we point most customers to today. */
 const RECOMMENDED = "filterphone";
@@ -36,18 +36,6 @@ const includes: Record<string, string[]> = {
     "וואטסאפ ללא תמונות פרופיל וסטטוסים",
     "סינון תמונות ב-VPN מקומי",
     "צריבת MDM שמונעת איפוס והסרה",
-  ],
-  hadran: [
-    "גרסת מערכת שלמה עם סינון מוסמך",
-    "לא ניתן להסרה – גם לא באיפוס יצרן",
-    "רמת ההגנה הגבוהה ביותר שיש לנו",
-    "רמת האטימות הגבוהה ביותר שאנחנו מתקינים",
-  ],
-  askan: [
-    "סינון תמונות חכם מבוסס AI",
-    "צריבה עמוקה על מכשיר מאופס או חדש",
-    "בנוי לשימוש עבודה יומיומי",
-    "מיועד לאנשי עסקים",
   ],
   "qin-f21-pro": [
     "גרסה כשרה מותאמת ל-Qin F21 Pro",

@@ -15,7 +15,7 @@ const RefundPolicy = () => (
           <h2 className="text-xl">לאחר ביצוע השירות</h2>
           <p>לאחר שהשירות בוצע (צריבה, התקנה, סינון), לא ניתן לקבל החזר כספי מאחר שמדובר בשירות דיגיטלי שבוצע בפועל. במקרה של תקלה הנובעת מהשירות שלנו, נתקן אותה ללא עלות נוספת.</p>
           <h2 className="text-xl">אחריות</h2>
-          <p>אנו מעניקים אחריות על עבודת הצריבה וההתקנה בלבד. תמיכה שוטפת ותחזוקת מערכת הסינון הינן באחריות חברות הסינון (הדרן, עסקן, כושר פליי).</p>
+          <p>אנו מעניקים אחריות על עבודת הצריבה וההתקנה בלבד. תמיכה שוטפת ותחזוקת מערכת הסינון של כושר פליי הינן באחריות חברת הסינון.</p>
           <h2 className="text-xl">יצירת קשר</h2>
           <p>לבירורים בנושא ביטולים והחזרים, ניתן לפנות אלינו בטלפון <a href="tel:0527186881" className="font-semibold text-primary underline underline-offset-4" dir="ltr">052-718-6881</a> או בדוא"ל <a href="mailto:ywldyld@gmail.com" className="font-semibold text-primary underline underline-offset-4">ywldyld@gmail.com</a>.</p>
         </div>

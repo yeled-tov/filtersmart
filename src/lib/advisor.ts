@@ -87,28 +87,6 @@ export const SOLUTIONS: Record<string, SolutionProfile> = {
     removable: false,
     summary: "חנות אפליקציות כשרה, וואטסאפ מסונן וצריבת MDM שמונעת איפוס והסרה.",
   },
-  hadran: {
-    slug: "hadran",
-    name: "מערכת הדרן (Hadran)",
-    shortName: "הדרן",
-    price: 300,
-    priceLabel: "300₪",
-    installTime: "כ-45–90 דקות",
-    wipesDevice: true,
-    removable: false,
-    summary: "גרסת מערכת מלאה עם הסינון ההרמטי ביותר – גם איפוס יצרן לא מסיר אותו.",
-  },
-  askan: {
-    slug: "askan",
-    name: "מערכת סינון עסקן (Askan)",
-    shortName: "עסקן",
-    price: 300,
-    priceLabel: "300₪",
-    installTime: "כ-45–90 דקות",
-    wipesDevice: true,
-    removable: false,
-    summary: "סינון תמונות חכם מבוסס AI עם צריבה עמוקה – בנוי לשימוש עבודה יומיומי.",
-  },
   "qin-f21-pro": {
     slug: "qin-f21-pro",
     name: "צריבת גרסה Qin F21 Pro",
@@ -222,13 +200,13 @@ function candidatesFor(device: DeviceKind): string[] {
     case "qin":
       return ["qin-f21-pro", "qin-f25", "basic-filtering"];
     case "iphone":
-      return ["basic-filtering", "hadran", "askan"];
+      return ["basic-filtering"];
     case "tablet":
     case "computer":
       return ["basic-filtering"];
     case "android":
     default:
-      return ["basic-filtering", "filterphone", "kosher-play", "hadran", "askan"];
+      return ["basic-filtering", "filterphone", "kosher-play"];
   }
 }
 
@@ -278,15 +256,12 @@ export function recommend(answers: AdvisorAnswers): Recommendation[] {
       }
     }
     if (answers.whoFor === "business") {
-      if (slug === "askan") add(b, 26, "fit", "נבנה בדיוק לשימוש עסקי – סינון תמונות חכם בלי לחסום את העבודה");
-      if (slug === "hadran") add(b, 6, "fit", "הגנה מלאה, אבל נוקשה יותר לשימוש עסקי יומיומי");
       if (slug === "basic-filtering") add(b, 8, "fit", "מאפשר להשאיר פתוח כל מה שצריך לעבודה");
       if (slug === "filterphone") add(b, 10, "fit", "חוסם תמונות בלי לחסום את האפליקציות שצריך לעבודה");
     }
     if (answers.whoFor === "adult") {
       if (slug === "basic-filtering") add(b, 10, "fit", "שליטה מלאה ברמת הסינון, בלי לשנות את אופן השימוש במכשיר");
       if (slug === "kosher-play") add(b, 8, "fit", "מאזן בין סינון אמיתי לבין מכשיר שנשאר שמיש");
-      if (slug === "askan") add(b, 8, "fit", "צריבה עמוקה שנבנתה כדי שהמכשיר ימשיך לתפקד");
       if (slug === "filterphone") {
         add(b, 12, "flagship", "הפתרון שאנחנו ממליצים עליו הכי הרבה כיום");
         add(b, 6, "fit", "הטלפון נשאר חכם ופתוח, ורק מה שעובר בו מסונן");
@@ -295,10 +270,8 @@ export function recommend(answers: AdvisorAnswers): Recommendation[] {
 
     // --- How strict ----------------------------------------------------
     if (answers.strictness === "strict") {
-      if (slug === "hadran") add(b, 24, "strictness", "רמת הסינון הגבוהה ביותר שיש לנו");
       if (slug === "qin-f21-pro" || slug === "qin-f25") add(b, 22, "strictness", "גרסה כשרה מלאה עם סינון מובנה");
       if (slug === "kosher-play") add(b, 14, "strictness", "חנות אפליקציות כשרה ווואטסאפ מסונן");
-      if (slug === "askan") add(b, 12);
       if (slug === "filterphone") add(b, 14, "strictness", "ברמה המחמירה עוברים רק נופים, מוצרים ותמונות של גברים");
       if (slug === "basic-filtering") {
         b.cautions.push("סינון בסיסי הוא פתרון קל יחסית – לרמת חומרה גבוהה עדיף פתרון צרוב");
@@ -307,30 +280,17 @@ export function recommend(answers: AdvisorAnswers): Recommendation[] {
     if (answers.strictness === "medium") {
       if (slug === "kosher-play") add(b, 18, "strictness", "חוסם את חנות האפליקציות הרגילה ומשאיר חנות כשרה");
       if (slug === "basic-filtering") add(b, 16, "strictness", "אפשר לחסום רשתות חברתיות ובידור ולהשאיר את השאר פתוח");
-      if (slug === "askan") add(b, 12);
-      if (slug === "hadran") add(b, 10);
       if (slug === "filterphone") add(b, 18, "strictness", "הרמה הבינונית מיועדת בדיוק לזה – תמונות צנועות עוברות, וחשיפה מוסתרת אוטומטית");
     }
     if (answers.strictness === "light") {
       if (slug === "basic-filtering") add(b, 24, "strictness", "בדיוק הרמה שביקשתם – חסימה ממוקדת בלי לשנות את המכשיר");
       if (slug === "kosher-play") add(b, 8);
       if (slug === "filterphone") add(b, 10, "strictness", "ברמה הבסיסית רק תוכן בוטה ומפורש נחסם, והשאר עובר");
-      if (slug === "hadran" || slug === "askan") {
-        b.cautions.push("זה פתרון חזק בהרבה ממה שביקשתם – ייתכן שתרגישו אותו ביום-יום");
-      }
     }
 
     // --- Removability --------------------------------------------------
     if (answers.removability === "locked") {
-      if (!s.removable)
-        add(
-          b,
-          20,
-          "locked",
-          slug === "hadran"
-            ? "גם איפוס להגדרות יצרן לא מסיר את הסינון"
-            : "נעול בפני הסרה על ידי המשתמש",
-        );
+      if (!s.removable) add(b, 20, "locked", "נעול בפני הסרה על ידי המשתמש");
       else b.cautions.push("ניתן להסרה על ידי המשתמש");
     }
     if (answers.removability === "prefer-locked") {
@@ -345,14 +305,11 @@ export function recommend(answers: AdvisorAnswers): Recommendation[] {
     if (answers.mustKeep.includes("whatsapp")) {
       if (slug === "kosher-play") add(b, 12, "whatsapp", "וואטסאפ ממשיך לעבוד, מסונן – בלי תמונות פרופיל וסטטוסים");
       if (slug === "basic-filtering") add(b, 8, "whatsapp", "לא נוגע באפליקציות שכבר מותקנות, כולל וואטסאפ");
-      if (slug === "askan") add(b, 6);
       if (slug === "filterphone") add(b, 11, "whatsapp", "אפשר להעלים תמונות פרופיל וסטטוסים בוואטסאפ ולהשאיר את ההודעות והשיחות");
     }
     if (answers.mustKeep.includes("work")) {
-      if (slug === "askan") add(b, 14, "work", "מיועד למי שצריך שהמכשיר ימשיך לתפקד לעבודה");
       if (slug === "basic-filtering") add(b, 10, "work", "אפשר להשאיר פתוחות את כל אפליקציות העבודה והבנק");
       if (slug === "filterphone") add(b, 8, "work", "חוסמים לפי רשימה, כך שאפליקציות העבודה נשארות פתוחות");
-      if (slug === "hadran") b.cautions.push("סביבה סגורה – כדאי לוודא מראש שאפליקציות העבודה נתמכות");
       if (slug === "qin-f21-pro" || slug === "qin-f25") {
         b.cautions.push("מכשיר Qin מוגבל באפליקציות – לא תמיד מתאים לשימוש עבודה");
       }

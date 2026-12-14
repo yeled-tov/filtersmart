@@ -1,7 +1,7 @@
 import { BadgeCheck, MapPin, Clock3, Wrench } from "lucide-react";
 
 const items = [
-  { icon: BadgeCheck, text: "משווק מורשה הדרן · עסקן · כושר פליי" },
+  { icon: BadgeCheck, text: "משווק מורשה של כושר פליי" },
   { icon: Wrench, text: "אייפון · גלקסי · שיאומי · טאבלט · מחשב" },
   { icon: Clock3, text: "התקנה ביום הפנייה" },
   { icon: MapPin, text: "מעבדה באשדוד, רובע ג׳" },

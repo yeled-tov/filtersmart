@@ -26,24 +26,22 @@ describe("recommend", () => {
   });
 
   it("leads with FilterPhone, the house recommendation, for a child who needs a locked filter", () => {
-    const [top, second] = recommend(
+    const [top] = recommend(
       answers({ whoFor: "child", strictness: "strict", removability: "locked" }),
     );
     expect(top.slug).toBe("filterphone");
     expect(top.profile.removable).toBe(false);
     expect(top.reasons.length).toBeGreaterThan(0);
-    // Hadran stays the runner-up: it is the only option that survives a factory reset.
-    expect(second.slug).toBe("hadran");
   });
 
-  it("keeps Hadran ahead of Kosher Play when the ask is maximum strictness", () => {
-    const ranked = recommend(answers({ strictness: "strict", removability: "locked" })).map((r) => r.slug);
-    expect(ranked.indexOf("hadran")).toBeLessThan(ranked.indexOf("kosher-play"));
-  });
-
-  it("puts Askan first for a business user who must keep work apps", () => {
-    const [top] = recommend(answers({ whoFor: "business", mustKeep: ["work"] }));
-    expect(top.slug).toBe("askan");
+  it("never offers Hadran or Askan, which we no longer install", () => {
+    for (const device of ["android", "iphone", "qin", "tablet", "computer"] as const) {
+      for (const whoFor of ["child", "teen", "adult", "business"] as const) {
+        const slugs = recommend(answers({ device, whoFor, strictness: "strict" })).map((r) => r.slug);
+        expect(slugs).not.toContain("hadran");
+        expect(slugs).not.toContain("askan");
+      }
+    }
   });
 
   it("prefers basic filtering when the ask is light and the budget is tight", () => {
@@ -75,7 +73,7 @@ describe("recommend", () => {
   it("only offers Qin flashing options for a Qin device", () => {
     const slugs = recommend(answers({ device: "qin" })).map((r) => r.slug);
     expect(slugs).toContain("qin-f21-pro");
-    expect(slugs).not.toContain("hadran");
+    expect(slugs).not.toContain("kosher-play");
   });
 
   it("never offers Kosher Play on an iPhone", () => {
@@ -84,13 +82,13 @@ describe("recommend", () => {
   });
 
   it("warns about data loss when the visitor needs to keep what is on the phone", () => {
-    const hadran = recommend(answers({ dataState: "keep" })).find((r) => r.slug === "hadran");
-    expect(hadran?.cautions.join(" ")).toMatch(/גיבוי/);
+    const qin = recommend(answers({ device: "qin", dataState: "keep" })).find((r) => r.slug === "qin-f21-pro");
+    expect(qin?.cautions.join(" ")).toMatch(/גיבוי/);
   });
 
   it("flags options that break the stated budget", () => {
-    const hadran = recommend(answers({ budget: "tight" })).find((r) => r.slug === "hadran");
-    expect(hadran?.cautions.join(" ")).toMatch(/מעל התקציב/);
+    const app = recommend(answers({ budget: "tight" })).find((r) => r.slug === "filterphone");
+    expect(app?.cautions.join(" ")).toMatch(/מעל התקציב/);
   });
 
   it("keeps the match score within a sane range", () => {
@@ -128,12 +126,9 @@ describe("reason de-duplication", () => {
     }
   });
 
-  it("uses Hadran-specific wording only for Hadran", () => {
-    const results = recommend(answers({ removability: "locked" }));
-    for (const rec of results) {
-      if (rec.slug !== "hadran") {
-        expect(rec.reasons.join(" ")).not.toContain("איפוס להגדרות יצרן");
-      }
+  it("never claims a filter survives a factory reset", () => {
+    for (const rec of recommend(answers({ removability: "locked" }))) {
+      expect(rec.reasons.join(" ")).not.toContain("איפוס להגדרות יצרן");
     }
   });
 });

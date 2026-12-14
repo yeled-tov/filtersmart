@@ -10,8 +10,6 @@ const navColumns = [
       { href: "/", label: "FilterPhone — הסינון שלנו", meta: "150₪ לשנה" },
       { href: "/services/basic-filtering", label: "סינון בסיסי", meta: "100₪" },
       { href: "/services/kosher-play", label: "כושר פליי", meta: "70₪" },
-      { href: "/services/hadran", label: "הדרן", meta: "300₪" },
-      { href: "/services/askan", label: "עסקן", meta: "300₪" },
       { href: "/services/qin-f21-pro", label: "צריבת Qin F21 Pro", meta: "70₪" },
       { href: "/services/qin-f25", label: "צריבת Qin F25", meta: "70₪" },
     ],
@@ -44,7 +42,7 @@ const Footer = () => (
         <div className="lg:col-span-4">
           <Logo inverse />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
-            מעבדה מקצועית לסינון טלפונים באשדוד. משווק מורשה של הדרן, עסקן וכושר פליי,
+            מעבדה מקצועית לסינון טלפונים באשדוד. משווק מורשה של כושר פליי,
             וצריבת גרסאות כשרות למכשירי שיאומי Qin.
           </p>
           <p className="mt-6 flex items-center gap-2 text-sm text-white/45">

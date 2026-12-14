@@ -802,7 +802,7 @@ const FilterTube = () => {
 
             <p>
               מסננים את יוטיוב אבל המכשיר עצמו עדיין פתוח? אנחנו גם{" "}
-              <Link to="/services">מסננים את הטלפון עצמו</Link> – הדרן, עסקן וכושר פליי – ואפשר
+              <Link to="/services">מסננים את הטלפון עצמו</Link> – FilterPhone, כושר פליי וסינון בסיסי – ואפשר
               לראות את ההבדלים ביניהם ב<Link to="/compare">עמוד ההשוואה</Link>.
             </p>
           </div>
@@ -825,8 +825,7 @@ const FilterTube = () => {
                     <Link to="/" className="font-semibold text-primary underline underline-offset-4">
                       FilterPhone, הסינון לטלפון שלנו
                     </Link>
-                    : אינטרנט, תמונות, וואטסאפ ואפליקציות. ויש גם מעבדה באשדוד, משווק מורשה של הדרן, עסקן
-                    וכושר פליי.
+                    : אינטרנט, תמונות, וואטסאפ ואפליקציות. ויש גם מעבדה באשדוד, משווק מורשה של כושר פליי.
                   </p>
                   <ul className="mt-3 flex flex-wrap gap-2 text-[0.8125rem]">
                     {[

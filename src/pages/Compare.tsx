@@ -12,7 +12,7 @@ import pageMeta from "@/data/pageMeta.json";
 /** Search title and description, shared with scripts/prerender.mjs. */
 const META = pageMeta["/compare"];
 
-const COMPARED = ["basic-filtering", "filterphone", "kosher-play", "askan", "hadran"];
+const COMPARED = ["basic-filtering", "filterphone", "kosher-play"];
 
 /** The system we point most customers to today. */
 const RECOMMENDED = "filterphone";
@@ -26,37 +26,35 @@ const criteria: { label: string; values: Record<string, Cell> }[] = [
       "basic-filtering": "קלה עד בינונית, לבחירתכם",
       filterphone: "לבחירתכם, בשלוש רמות",
       "kosher-play": "בינונית–גבוהה",
-      askan: "גבוהה",
-      hadran: "הגבוהה ביותר",
     },
   },
   {
     label: "נעול בפני הסרה",
-    values: { "basic-filtering": false, filterphone: true, "kosher-play": true, askan: true, hadran: true },
+    values: { "basic-filtering": false, filterphone: true, "kosher-play": true },
   },
   {
     label: "עמיד לאיפוס יצרן",
-    values: { "basic-filtering": false, filterphone: "חוסם איפוס מההגדרות", "kosher-play": true, askan: true, hadran: true },
+    values: { "basic-filtering": false, filterphone: "חוסם איפוס מההגדרות", "kosher-play": true },
   },
   {
     label: "שומר על התוכן שבמכשיר",
-    values: { "basic-filtering": true, filterphone: true, "kosher-play": true, askan: false, hadran: false },
+    values: { "basic-filtering": true, filterphone: true, "kosher-play": true },
   },
   {
     label: "חנות אפליקציות כשרה",
-    values: { "basic-filtering": false, filterphone: false, "kosher-play": true, askan: false, hadran: false },
+    values: { "basic-filtering": false, filterphone: false, "kosher-play": true },
   },
   {
     label: "סינון תמונות חכם",
-    values: { "basic-filtering": false, filterphone: "כל תמונה נבדקת, בשלוש רמות", "kosher-play": true, askan: true, hadran: true },
+    values: { "basic-filtering": false, filterphone: "כל תמונה נבדקת, בשלוש רמות", "kosher-play": true },
   },
   {
     label: "מתאים לאייפון",
-    values: { "basic-filtering": true, filterphone: "בפיתוח", "kosher-play": false, askan: "לדגמים נבחרים", hadran: "לדגמים נבחרים" },
+    values: { "basic-filtering": true, filterphone: "בפיתוח", "kosher-play": false },
   },
   {
     label: "מתאים לשימוש עבודה",
-    values: { "basic-filtering": true, filterphone: true, "kosher-play": "חלקית", askan: true, hadran: "חלקית" },
+    values: { "basic-filtering": true, filterphone: true, "kosher-play": "חלקית" },
   },
 ];
 
@@ -64,8 +62,6 @@ const bestFor: Record<string, string> = {
   filterphone: "רוב הלקוחות שלנו היום: טלפון שנשאר חכם ופתוח, עם סינון תמונות, רמות גלישה וניהול מכשיר מלא — בלי איפוס ברוב הטלפונים.",
   "basic-filtering": "מי שרוצה חסימה ממוקדת ומהירה בלי לשנות את אופן השימוש במכשיר.",
   "kosher-play": "מי שרוצה מכשיר שנשאר שמיש, עם חנות אפליקציות כשרה ווואטסאפ מסונן.",
-  askan: "מי שרוצה צריבה עמוקה, עם הגנה חזקה ומכשיר שממשיך לתפקד ביום-יום.",
-  hadran: "מי שרוצה את האטימות המרבית — הגנה שלא ניתן לעקוף או להסיר בשום דרך.",
 };
 
 const CellValue = ({ value }: { value: Cell }) => {
@@ -92,14 +88,14 @@ const Compare = () => {
           <SectionHeading
             as="h1"
             eyebrow="השוואה"
-            title="הדרן או עסקן, או כושר פליי? מה ההבדל באמת"
-            lead="אנחנו עובדים מול כל החברות, ולכן אין לנו אינטרס לדחוף מערכת אחת. הטבלה הזו אומרת את זה כמו שזה."
+            title="FilterPhone, כושר פליי או סינון בסיסי? מה ההבדל באמת"
+            lead="השוואה בין הפתרונות שאנחנו מתקינים: מה כל אחד עושה, כמה הוא עולה ומה קורה למה שיש במכשיר. הטבלה הזו אומרת את זה כמו שזה."
           />
 
           {/* Table (md and up) */}
           <AnimatedSection delay={0.08} className="mt-12 hidden md:block">
             <div className="overflow-x-auto rounded-lg border border-border bg-surface">
-              <table className="w-full min-w-[46rem] text-center">
+              <table className="w-full min-w-[36rem] text-center">
                 <caption className="sr-only">השוואה בין מערכות הסינון שאנחנו מתקינים</caption>
                 <thead>
                   <tr className="border-b border-border bg-surface-sunken">
@@ -204,21 +200,6 @@ const Compare = () => {
                 בו מסונן: סינון תמונות בשלוש רמות, ארבע רמות גלישה, וואטסאפ מסונן וניהול מכשיר מלא
                 שלא מאפשר להסיר את הסינון. ההתקנה נעשית מהטלפון עצמו, וברוב הטלפונים בלי איפוס ובלי
                 מחיקת חשבונות. <Link to="/">150₪ לשנה, לאנדרואיד 8 ומעלה</Link>.
-              </p>
-
-              <h3>מתי בוחרים עסקן</h3>
-              <p>
-                <strong>עסקן</strong> הוא צריבה עמוקה ברמת הגנה גבוהה, עם סינון תמונות מבוסס AI, שנבנתה
-                מזווית של מכשיר שממשיך לתפקד — ולא סביבה סגורה שמקשה על היום-יום. במחיר 300₪ הוא נותן
-                איזון טוב בין הגנה לבין מכשיר שאפשר לחיות איתו. נדרש מכשיר מאופס או חדש.
-              </p>
-
-              <h3>מתי בוחרים הדרן</h3>
-              <p>
-                <strong>הדרן</strong> הוא הפתרון שלוקחים כשההגנה חייבת להיות מוחלטת, בלי שום פשרה.
-                זו לא אפליקציה שמותקנת מעל המערכת אלא <strong>גרסת מערכת שלמה</strong>, ולכן איפוס
-                להגדרות יצרן לא מוריד אותו — זו רמת האטימות הגבוהה ביותר שאנחנו מתקינים. בתמורה,
-                ההתקנה דורשת מכשיר מאופס וגיבוי מלא מראש, והמכשיר נשאר בסביבה סגורה יחסית.
               </p>
 
               <h3>מתי בוחרים כושר פליי (כשר פליי)</h3>

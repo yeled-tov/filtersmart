@@ -75,7 +75,7 @@ const Index = () => {
   // The description the owner edits in the admin introduces the lab's services here.
   const labDesc =
     settings?.hero_description ||
-    "משווק מורשה של הדרן, עסקן וכושר פליי. מתקינים סינון לאייפון, לגלקסי, לכל אנדרואיד, לטאבלט ולמחשב – וצורבים גרסאות כשרות למכשירי שיאומי Qin.";
+    "משווק מורשה של כושר פליי. מתקינים סינון לאייפון, לגלקסי, לכל אנדרואיד, לטאבלט ולמחשב – וצורבים גרסאות כשרות למכשירי שיאומי Qin.";
 
   const allServices = services && services.length > 0 ? services : fallbackServices;
   const topFeatures = TOP_FEATURES.map((t) => ALL_FEATURES.find((f) => f.title === t)).filter(Boolean) as typeof ALL_FEATURES;
@@ -83,7 +83,7 @@ const Index = () => {
   const shortcuts = [
     { to: "/install", icon: ListChecks, title: "מדריך התקנה", sub: "צעד אחרי צעד, עם סרטונים" },
     { to: "/filtertube", icon: Youtube, title: "FilterTube", sub: "יוטיוב ומיוזיק מסוננים" },
-    { to: "/services", icon: Wrench, title: "סינון במעבדה", sub: "הדרן, עסקן, כושר פליי, אייפון" },
+    { to: "/services", icon: Wrench, title: "סינון במעבדה", sub: "כושר פליי, אייפון, Qin" },
     { to: "/pricing", icon: Tag, title: "מחירון", sub: "כמה עולה כל פתרון" },
     { href: "#advisor", icon: Compass, title: "מה מתאים לי?", sub: "יועץ הסינון ממליץ" },
     {
@@ -333,9 +333,7 @@ const Index = () => {
               { to: "/xiaomi-filtering", text: "סינון לשיאומי" },
               { to: "/kosher-phone", text: "סמארטפון כשר" },
               { to: "/phone-filtering", text: "איזה סינון מומלץ" },
-              { to: "/compare", text: "הדרן או עסקן" },
-              { to: "/services/hadran", text: "התקנת הדרן" },
-              { to: "/services/askan", text: "התקנת עסקן" },
+              { to: "/compare", text: "השוואת מערכות סינון" },
               { to: "/services/kosher-play", text: "כושר פליי" },
             ].map((t) => (
               <Link
@@ -863,9 +861,9 @@ const Index = () => {
               <h2>סינון טלפונים באשדוד – מה כדאי לדעת לפני שמחליטים</h2>
               <p>
                 <strong>FilterPhone (פילטר פון)</strong> היא מעבדה באשדוד שעוסקת ב<strong>סינון טלפונים</strong>,
-                חסימת תוכן ו<strong>צריבת גרסאות כשרות</strong>. אנחנו משווקים מורשים של מערכות הסינון
-                המובילות בישראל – <strong>הדרן (Hadran)</strong>, <strong>עסקן (Askan)</strong> ו<strong>כושר פליי
-                (Kosher Play)</strong> – ולצידן מספקים סינון בסיסי עצמאי וצריבת גרסאות למכשירי שיאומי Qin.
+                חסימת תוכן ו<strong>צריבת גרסאות כשרות</strong>. פיתחנו את <strong>FilterPhone</strong>, הסינון שלנו
+                לאנדרואיד, ואנחנו משווקים מורשים של <strong>כושר פליי (Kosher Play)</strong>. לצידם אנחנו מספקים
+                סינון בסיסי עצמאי וצריבת גרסאות למכשירי שיאומי Qin.
               </p>
 
               <h3>איזה מכשירים אנחנו מסננים</h3>
@@ -880,8 +878,7 @@ const Index = () => {
               <p>
                 <strong>סינון בסיסי</strong> עולה 100₪ ומותקן תוך כחמש דקות, בלי למחוק שום דבר מהמכשיר.
                 <strong> כושר פליי</strong> עולה 70₪ וכולל חנות אפליקציות כשרה, וואטסאפ מסונן וצריבת MDM.
-                <strong> הדרן</strong> ו<strong>עסקן</strong> עולים 300₪ כל אחד וכוללים צריבה עמוקה של גרסת
-                מערכת – הפתרונות החזקים ביותר, שדורשים מכשיר מאופס וגיבוי מראש.
+                <strong> FilterPhone</strong> עולה 150₪ לשנה, ומותקנת מהטלפון עצמו, ברוב הטלפונים בלי איפוס.
                 <strong> צריבת גרסה למכשירי Qin</strong> עולה 70₪. את הפירוט המלא אפשר לראות
                 ב<Link to="/pricing">מחירון</Link>, ואת ההבדלים בין המערכות ב<Link to="/compare">עמוד ההשוואה</Link>.
               </p>
@@ -889,7 +886,7 @@ const Index = () => {
               <h3>איך בוחרים את רמת הסינון הנכונה</h3>
               <p>
                 לילדים ולנוער אנחנו ממליצים על פתרון שלא ניתן להסרה, כדי שהסינון לא ייעלם באיפוס יצרן.
-                לאנשי עסקים שצריכים שהמכשיר ימשיך לתפקד – עסקן נבנה בדיוק בשביל זה. מי שרוצה חסימה
+                מי שצריך שהמכשיר ימשיך לתפקד לעבודה יכול לבחור ב-FilterPhone ולהשאיר פתוחות את אפליקציות העבודה. מי שרוצה חסימה
                 ממוקדת בלי לשנות את אופן השימוש במכשיר, יסתדר מצוין עם סינון בסיסי. אם אתם מתלבטים,
                 <Link to="/#advisor"> יועץ הסינון שלנו</Link> ידרג את כל האפשרויות לפי התשובות שלכם.
               </p>
