@@ -1075,7 +1075,7 @@ function injectRoute(template, route) {
   // canonical
   html = html.replace(
     /<link\s+rel=["']canonical["']\s+href=["'][^"']*["']\s*\/?>/i,
-    `<link rel="canonical" href="${fullUrl}" />`,
+    `<link rel="canonical" href="${fullUrl}" data-rh="true" />`,
   );
   // og:title
   html = html.replace(
